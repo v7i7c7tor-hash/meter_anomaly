@@ -1,0 +1,6 @@
+data/
+cache/
+outputs/
+__pycache__/
+*.npy
+*.parquet
