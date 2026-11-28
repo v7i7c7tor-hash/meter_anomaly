@@ -1,0 +1,21 @@
+{
+  "n": 3999646,
+  "zero_rate": 0.12038465404188271,
+  "pred_rate": 0.06330960289985664,
+  "pred_zero_rate": 0.05490110874812421,
+  "pred_nonzero_rate": 0.008408494151732428,
+  "public_prevalence": 0.06994211613151728,
+  "sub_research_public": 0.86378,
+  "zero_rate_m0": 0.01009064302190744,
+  "pred_zero_rate_m0": 0.01009064302190744,
+  "train_zero_anomaly_m0": 1.0,
+  "zero_rate_m1": 0.0392679752158066,
+  "pred_zero_rate_m1": 0.017854580130341535,
+  "train_zero_anomaly_m1": 0.5143827873118035,
+  "zero_rate_m2": 0.02867578780722094,
+  "pred_zero_rate_m2": 0.00918056247977946,
+  "train_zero_anomaly_m2": 0.28399149539333807,
+  "zero_rate_m3": 0.04235024799694773,
+  "pred_zero_rate_m3": 0.017775323116095774,
+  "train_zero_anomaly_m3": 0.2859315500388987
+}

@@ -10,6 +10,12 @@ trained at run level (one sample per run, all runs incl. singletons).
 Stage-1 inputs must be out-of-fold for train (same building folds) and come
 from final models for test.
 
+CAUTION: Ordinary stage-1 OOF inputs are insufficient for an unbiased outer
+stage-2 score: stage-2 training features can come from stage-1 models that
+saw the outer validation labels. Proper evaluation requires regenerating
+stage-1 predictions inside every outer training fold. The current script
+is exploratory and its CV score must not be reported as nested validation.
+
 Usage:
   python src/stack.py --cache <dir> --out <dir> --tag s1 --inputs <dir>,<tag>[,w] ...
 """

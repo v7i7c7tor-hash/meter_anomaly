@@ -314,6 +314,47 @@ def add_cross_site(df, smt, st):
     return df.drop([c for c in df.columns if c.endswith("_s") and (c.startswith("smt_") or c.startswith("st_"))])
 
 
+EXP_X = ["air_temperature", "dew_temperature", "t_day", "t_168", "hour", "dow"]
+
+
+def add_expected(f: pl.DataFrame) -> pl.DataFrame:
+    """Per series: expected log-reading from weather + hour + weekday, fitted
+    only on 'active' rows (not low, not in a repeated-value run).  No calendar
+    date is used, so the model cannot simply interpolate across an outage."""
+    import lightgbm as lgb
+    import numpy as np
+    f = f.sort(KEY + ["timestamp"])
+    exp = np.full(f.height, np.nan)
+    keys = f.select(KEY).to_numpy()
+    starts = np.r_[0, np.where((keys[1:] != keys[:-1]).any(axis=1))[0] + 1, f.height]
+    Xall = f.select(EXP_X).to_numpy().astype(np.float32)
+    lr = f["lr"].to_numpy()
+    ok = (~f["glow"].to_numpy()) & (f["run_len"].to_numpy() < 6)
+    for a, b in zip(starts[:-1], starts[1:]):
+        m = ok[a:b]
+        if m.sum() < 500:
+            continue
+        mdl = lgb.LGBMRegressor(n_estimators=150, learning_rate=0.05, num_leaves=15, min_child_samples=50,
+                                subsample=0.8, subsample_freq=1, random_state=0, verbose=-1, n_jobs=8)
+        mdl.fit(Xall[a:b][m], lr[a:b][m])
+        exp[a:b] = mdl.predict(Xall[a:b])
+    rk, lk = KEY + ["run_id"], KEY + ["lseg_id"]
+    f = f.with_columns(exp_lr=pl.Series(exp, dtype=pl.Float32).fill_nan(None))
+    f = f.with_columns(
+        exp_n=pl.col("exp_lr") - pl.col("s_nz_med"),
+        exp_pk=pl.col("exp_lr") - pl.col("exp_lr").max().over(KEY),
+        res_exp=pl.col("lr") - pl.col("exp_lr"),
+    ).with_columns(
+        res_exp168=pl.col("res_exp").rolling_mean(169, center=True, min_samples=1).over(KEY),
+        run_exp_n=pl.col("exp_n").mean().over(rk),
+        run_exp_pk=pl.col("exp_pk").mean().over(rk),
+        run_res_exp=pl.col("res_exp").mean().over(rk),
+        lseg_exp_n=pl.when(pl.col("glow")).then(pl.col("exp_n").mean().over(lk)),
+        lseg_exp_pk=pl.when(pl.col("glow")).then(pl.col("exp_pk").mean().over(lk)),
+    )
+    return f
+
+
 def weather_table(site: pl.DataFrame) -> pl.DataFrame:
     w = site.sort(["site_id", "timestamp"])
     wc = ["air_temperature", "dew_temperature", "sea_level_pressure", "wind_speed", "cloud_coverage"]
@@ -410,6 +451,7 @@ def main(cache: Path, n_chunks: int = 4):
                                lseg_smt_zero=pl.when(pl.col("glow")).then(pl.col("smt_zero").mean().over(lk)),
                                run_smt_zero=pl.col("smt_zero").mean().over(rk),
                                run_st_zero=pl.col("st_zero").mean().over(rk))
+            f = add_expected(f)
             fl = [c for c, t in f.schema.items() if t == pl.Float64]
             f = f.with_columns([pl.col(c).cast(F32) for c in fl])
             out.append(f)

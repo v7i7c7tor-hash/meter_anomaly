@@ -35,6 +35,8 @@ def main():
     ap.add_argument("--cache", type=Path, default=None, help="feature cache (needed for --lseg-beta < 1)")
     ap.add_argument("--lseg-beta", type=float, default=1.0,
                     help="p <- beta*p + (1-beta)*mean(p over the blip-tolerant low segment)")
+    ap.add_argument("--elec-rule", action="store_true", help="electricity (meter 0) zero readings -> anomaly")
+    ap.add_argument("--threshold", type=float, default=None, help="override the OOF-optimal threshold")
     args = ap.parse_args()
 
     oofs, tests, ws = [], [], []
@@ -72,8 +74,15 @@ def main():
     if args.lseg_beta < 1.0:
         oof_s = lseg_smooth(oof_s, args.cache / "feat_train.parquet", args.lseg_beta)
         test_s = lseg_smooth(test_s, args.cache / "feat_test.parquet", args.lseg_beta)
+    if args.elec_rule:
+        for part, arr in (("train", oof_s), ("test", test_s)):
+            k = pl.read_parquet(args.cache / f"feat_{part}.parquet", columns=["meter", "is_zero"])
+            arr[(k["meter"].to_numpy() == 0) & k["is_zero"].to_numpy()] = 1.0
     f1, th = best_f1(y, oof_s)
     print(f"blend OOF F1 (smoothed) {f1:.5f} @ {th:.4f}")
+    if args.threshold is not None:
+        th = args.threshold
+        print(f"threshold overridden -> {th}: OOF F1 {f1_score(y, oof_s >= th):.5f}")
     for k in np.unique(fold):
         m = fold == k
         print(f"   fold {k}: {f1_score(y[m], oof_s[m] >= th):.5f}")

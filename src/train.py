@@ -197,13 +197,20 @@ def run_smooth(p: np.ndarray, run_key: np.ndarray, min_len: int = 2) -> np.ndarr
 
 
 def best_f1(y, p):
-    order = np.argsort(-p)
-    ys = y[order]
+    """Return an attainable F1 and threshold (equal scores move together)."""
+    y, p = np.asarray(y), np.asarray(p)
+    if y.ndim != 1 or y.shape != p.shape or not len(y):
+        raise ValueError("y and p must be nonempty, equally sized 1-D arrays")
+    if not np.isfinite(p).all() or not np.isin(y, [0, 1]).all():
+        raise ValueError("Expected finite predictions and binary labels")
+    order = np.argsort(-p, kind="stable")
+    ys, ps = y[order], p[order]
     tp = np.cumsum(ys)
     k = np.arange(1, len(ys) + 1)
     f1 = 2 * tp / (k + ys.sum())
-    i = int(np.argmax(f1))
-    return float(f1[i]), float(p[order][i])
+    ends = np.r_[np.flatnonzero(ps[:-1] != ps[1:]), len(ps) - 1]
+    i = ends[np.argmax(f1[ends])]
+    return float(f1[i]), float(ps[i])
 
 
 # --------------------------------------------------------------------------- main

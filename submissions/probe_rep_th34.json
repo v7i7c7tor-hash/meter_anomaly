@@ -1,0 +1,37 @@
+{
+  "threshold": 0.34,
+  "positives": 253271,
+  "added": 0,
+  "removed": 2556,
+  "series": 164,
+  "buildings": 143,
+  "top": [
+    [
+      2213,
+      337
+    ],
+    [
+      12933,
+      264
+    ],
+    [
+      12313,
+      184
+    ],
+    [
+      7572,
+      171
+    ],
+    [
+      8012,
+      141
+    ],
+    [
+      13052,
+      132
+    ]
+  ],
+  "n_eff": 20.0,
+  "sha256": "0638ea811e533afceca392d05d56e7de703c928e3054ebc338f4b269ce810425",
+  "status": "Local file, not uploaded"
+}

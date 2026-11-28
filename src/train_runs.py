@@ -107,7 +107,11 @@ def fit_predict(model, params, X_tr, y_tr, w_tr, X_va, y_va, w_va, X_pred_list, 
 
 def prepare(cache: Path, min_run: int, n_folds: int, seed: int) -> dict:
     path = cache / f"runs_min{min_run}_f{n_folds}_s{seed}.npz"
-    if path.exists():
+    manifest = path.with_suffix(".json")
+    sources = [cache / "feat_train.parquet", cache / "feat_test.parquet", Path(__file__),
+               Path(__file__).with_name("train.py")]
+    signature = {str(p.resolve()): [p.stat().st_size, p.stat().st_mtime_ns] for p in sources}
+    if path.exists() and manifest.exists() and json.loads(manifest.read_text()) == signature:
         d = dict(np.load(path, allow_pickle=True))
         log(f"loaded prepared run data {path.name}")
         return d
@@ -155,6 +159,7 @@ def prepare(cache: Path, min_run: int, n_folds: int, seed: int) -> dict:
              fold_sel=fold_run[sel_tr], fold_row=fold_row, y=y, row_id=k_te["row_id"].to_numpy(),
              feat_names=np.array(base_cols + te_names))
     np.savez(path, **d)
+    manifest.write_text(json.dumps(signature, indent=2))
     log(f"saved {path.name}")
     return d
 

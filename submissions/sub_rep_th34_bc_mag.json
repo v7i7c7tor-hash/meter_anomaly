@@ -1,0 +1,15 @@
+{
+  "threshold": 0.34,
+  "fold_models": 50,
+  "rows": 3999646,
+  "positives": 253271,
+  "sha256": "0638ea811e533afceca392d05d56e7de703c928e3054ebc338f4b269ce810425",
+  "status": "Local file, not uploaded",
+  "vs_reference": {
+    "reference": "submissions\\probe_rep_th34.csv",
+    "differ": 0,
+    "added": 0,
+    "removed": 0,
+    "rows_near_threshold": 426
+  }
+}
