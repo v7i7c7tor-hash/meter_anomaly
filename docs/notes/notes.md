@@ -190,7 +190,23 @@ Public 進程（主線）：0.85875 → 0.86280 → 0.86378 → 0.90600 → 0.92
 - `sub_row`、`sub_th025`、`sub_th065` 的 OOF。
 - 原始讀數 `meter_reading` 的缺值列數。
 - 原筆電的完整硬體規格：只有「8 核筆電」（`docs/MIGRATION.md` 第 8 步）、「16 執行緒 CPU」（README L154）、「RTX 5050」（MEM，裝 torch 時）、「記憶體約 16 GB 時…」（`docs/MIGRATION.md` §5.6，語意是假設）。
-- 部分特徵群的設計理由（report.md 表 3 標「理由未記錄」者）。
+- 部分特徵群的設計理由：見 §5.1。只有「預期讀數」與「時間間隔」找得到依據，其餘 5 處由程式碼推回。
+
+### 5.1 特徵群設計理由：補齊方式與依據（2026-12-10 補）
+
+`features.py` 檔頭（L1–19）只列出特徵分組（逐序列、跨表、跨建築、天氣＋建築屬性＋日曆），沒有寫各組的理由；git 紀錄中 `src/features.py` 只有 `3b56f66`、`12607e3` 兩次提交，訊息也沒寫理由。下表把「紀錄明寫」和「推斷」分開，report.md 表 3 中推斷的部分標「【推斷，請確認】」。
+
+| 特徵群 | 程式位置 | 紀錄明寫的依據 | 推斷部分（紀錄沒寫） | 事後證據（不是設計理由） |
+|---|---|---|---|---|
+| 用途 `use_id` | `src/features.py` L378–385 `building_table` | 無 | 讓模型依建築類型區分正常的使用型態 | 「建築／站屬性」增益 0.6%（`docs/research_20261118_deepdive.md` §3.1，固定 900 輪、5 折，`src/feature_audit.py`；分折 seed 文件未寫）；§3.4「模型沒有靠記住哪棟建築」 |
+| 時間間隔 `gap_p`／`gap_n` | `src/features.py` L93–94 | 間接：後續腳本的註解寫了同一個考量。`src/episode_features.py` L60「A repeated-value run may span missing hours」；`src/context_features.py` L4「coverage features explicitly expose missing timestamps」。規則 A 的定義「缺漏的小時不會中斷零值段」（`docs/research_20261116.md` L224） | `features.py` 本身沒有註解，用途是依上述註解與欄位定義推回 | 缺測極少：train 只有 0.074% 的列前面空檔超過 1 小時（deepdive §3.4，全 train 統計）。MEM L76 只記「Gap features already exist」 |
+| 日曆（hour、dow、month、doy、is_we） | `src/features.py` L43–46 | 季節決定 0 值是否異常（README L169–171）；小時與星期是輪廓的分組鍵（L234–235），也是預期讀數模型的輸入（L317 `EXP_X`） | 「月、年內日是為了季節」這一點是推斷；README 的季節觀察沒有直接連到這些欄位 | 「日曆與位置」增益 0.1%，「模型幾乎不用，沒有靠日期記憶的跡象」（deepdive §3.1、§3.4） |
+| 日／週輪廓（`prof_h`、`prof_wh`、`dev_prof_*`、`m_*`） | `src/features.py` L232–246 | README L181 只把「日/週輪廓偏差」和尖峰、水準驟降列在同一項，沒寫理由 | 日週期下同一讀數在不同時段意義不同；月層級描述整月停機 | 未找到單獨的增益數字（deepdive §3.1 把它歸入「逐列水準與滾動統計」8.9%，無法拆開） |
+| 同建築其他表（`b_o*`、`e_*`、`b_has_e`） | `src/features.py` L248–262 | 電力表 0 值 100% 異常（README L169）；反面結果「同建築跨表零值段平滑」不成立，標籤只有 61% 一致（`docs/research_20261116.md` L148） | 同棟多表同時為 0 或卡住，較可能是整棟的問題；電力表單獨列出是因為它的 0 值一律異常 | 「跨表種」增益 0.4%（deepdive §3.1） |
+| 建築資訊（`year_built`、`floor_count`、`log_sqft`） | `src/features.py` L378–385 | 無 | 競賽附的屬性直接放入，作為建築背景 | 增益 0.6%（與站屬性合計，deepdive §3.1）；單位面積強度檢查沒找到新區塊（`docs/research_20261118_hypotheses.md` L21，一次性資料分析，未存腳本） |
+| 預期讀數（`exp_*`、`res_exp*`） | `src/features.py` L317–355 `add_expected` | docstring：每條序列只用「active」列（非低值、`run_len` < 6）擬合天氣＋小時＋星期 → log 讀數；「No calendar date is used, so the model cannot simply interpolate across an outage」。加入時機：第一次提交 Public 0.85875 對 OOF 0.916，錯誤集中在長零值／低值段，之後加入 R3（MEM L21–24） | 無（「停機時殘差變大」是 docstring 的直接含意） | 「天氣與期望讀數」增益 3.9%（deepdive §3.1）；改用對齊後的天氣，R² 最多提升約 0.05，F1 沒有增益（`docs/research_20261118_critique.md` L151） |
+
+注意：deepdive §3.1 的增益佔比是描述「模型怎麼用特徵」，文件本身也說 gain 不能單獨當作泛化能力證據（`docs/research_20261117_context.md` L70）。
 
 ---
 
@@ -202,7 +218,7 @@ Public 進程（主線）：0.85875 → 0.86280 → 0.86378 → 0.90600 → 0.92
 4. `probe_dead98`／`probe_dead95`、`sub_rules` 到底有沒有送過。
 5. `sub_base` 等早期提交的確切日期。
 6. 報告是否要寫「用 Public 探測決定閾值」：這是事實，但有對 Public 過擬合的疑慮；報告已註明事先登記的判讀規則與 OOF 的支持證據。
-7. 表 3 中「理由未記錄」的特徵群，請補上當初的想法，或改寫為「沿用」。
+7. report.md 表 3 標「【推斷，請確認】」的 5 處（用途、日曆、日／週輪廓、同建築其他表、建築資訊）是否符合當初的想法（依據見 §5.1）。
 8. 老師的範例格式（頁數計算方式、字型、是否要封面／學號）。
 9. 未提交的 `submissions/probe_cls34/`（3 個探測檔，約 3 × 38 MB）要不要納入 git（目前 `.gitignore` 沒有排除 `submissions/*.csv`）。
 
