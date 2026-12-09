@@ -225,7 +225,7 @@ Claude Code 的專案記憶不在專案資料夾裡，而在 `$env:USERPROFILE\.
    Copy-Item "C:\work\meter_anomaly\docs\claude_memory\*.md" "$($p.FullName)\memory\"
    ```
 
-3. 若接手的是另一個人的 Claude Code，或不想複製記憶，就在第一則訊息請它「先讀 docs/MIGRATION.md 第 7 節、README.md 與 docs/claude_memory/」，效果相同。
+3. 若接手的是另一個人的 Claude Code，或不想複製記憶，就在第一則訊息請它「先讀 docs/MIGRATION.md 第 5 節、README.md 與 docs/claude_memory/」，效果相同。
 
 ---
 

@@ -6,7 +6,7 @@
   "sha256": "0638ea811e533afceca392d05d56e7de703c928e3054ebc338f4b269ce810425",
   "status": "Local file, not uploaded",
   "vs_reference": {
-    "reference": "submissions\\probe_rep_th34.csv",
+    "reference": "submissions\\reference\\sub_rep_th34_bc_mag.csv",
     "differ": 0,
     "added": 0,
     "removed": 0,
