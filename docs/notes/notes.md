@@ -4,6 +4,7 @@
 唯一的新計算是用既有 OOF 檔重算混淆矩陣與閾值 0.34 的平均 F1（`docs/notes/make_figs.py`），結果與原紀錄逐位相同（見第 0.3 節）。
 
 - 「來源」欄寫檔名與位置（行號或章節）。`README` = 專案根目錄 `README.md`；`MEM` = `docs/claude_memory/meter-anomaly-competition.md`（Claude Code 專案記憶的副本）。
+- `V1:` 開頭的來源指第一版專案 `C:\Users\user\meter-anomaly`（2026-11-09～11-13，本機另一個資料夾，2026-12-10 唯讀查閱，沒有修改）。見 §1.0、§5.1。
 - 日期是**紀錄日期**（README 或報告的標題日期），不是 Kaggle 上的提交時間；Kaggle 提交時間未找到紀錄。
 - 找不到的寫「未找到紀錄」。各處數字不一致的並列在第 4 節。
 
@@ -80,6 +81,21 @@ CV 欄註明驗證方式；「—」表示該檔沒有對應的 OOF（例如量�
 | 12-09 | `submissions/probe_cls34/`（3 檔） | long_neg 類別探測重建 | MIGRATION 5.4 的方向 1 | — | 未提交 | 建議不送 | `research_20261209_conventions.md` §1 |
 
 Public 進程（主線）：0.85875 → 0.86280 → 0.86378 → 0.90600 → 0.92863 → 0.94016 → 0.94303 → 0.94655 → 0.94744 → 0.94973（`fig/fig1_score_progress.png`）。
+
+### 1.0 更早的第一版專案（`C:\Users\user\meter-anomaly`，11-09～11-13）
+
+目前 repo 的文件都沒有提到這一段（README、MEM 把 0.85875 稱為 first submission）。第一版用另一套程式：逐列特徵分層 L0–L10（`V1:src/features.py` L1–31）、5 折依建築分組並依建築異常率分層（`V1:folds.csv`，`V1:docs/eda_summary.md` L79；分折 seed 未找到紀錄），採用規則是「單一門檻的留出 F1」（其他 4 折選門檻、套到留出折）進步 ≥ 0.005 且 ≥ 4/5 折（`V1:AGENTS.md` 規則 5）。
+
+| Kaggle 時間（UTC） | 檔案 | 內容 | CV（第一版 5 折） | Public | 來源 |
+|---|---|---|---|---:|---|
+| 11-09 15:35 | `sub_v1.csv` | L0–L3＋L7，LightGBM 800 輪 | in-sample 0.8519；留出單一門檻 0.8253 | ERROR（沒有分數） | `V1:docs/daily/2026-11-12_public_verification.json`；`V1:experiments.csv` |
+| 11-10 01:33 | `sub_ens3_single.csv` | LightGBM／XGBoost／CatBoost 平均，單一門檻 0.45 | 留出單一門檻 0.9120 | 0.88130 | 同上；`V1:` git `ae722fa` |
+| 11-10 01:36 | `sub_ens3_mthr.csv` | 同上，依表種門檻 {0.29, 0.46, 0.53, 0.45} | 留出依表種門檻 0.9099 | **0.88287** | 同上；`V1:` git `8e2fa3a` |
+| 11-10 12:26 | `sub_ens3_nl8c_single.csv` | 拿掉 L8c，三模型各 3 種子平均，門檻 0.46 | 留出單一門檻 0.9136 | 0.88167 | 同上；`V1:` git `65baf18` |
+| 11-10 12:29 | `sub_nl8c_lgb3_single.csv` | 拿掉 L8c，LightGBM 3 種子平均，門檻 0.46 | 留出單一門檻 0.9181 | 0.87741 | 同上 |
+| 11-13 | （決策，無提交） | 主候選 `nl8c_lgb3_single`、備選 `ens3_single`；Kaggle 最終勾選狀態「沒有現存確認證據」 | — | — | `V1:docs/daily/2026-11-13_candidate_decision.md` |
+
+時區：json 的時間欄沒有時區；`ens3_mthr` 的 git 提交時間是 2026-11-10 09:36 +0800，對應 json 的 01:36，所以 json 是 UTC。從第一版轉到目前 repo（11-15／16 起）的原因：未找到紀錄。
 
 ### 1.1 沒有提交、但影響決策的離線輪次
 
@@ -176,35 +192,48 @@ Public 進程（主線）：0.85875 → 0.86280 → 0.86378 → 0.90600 → 0.92
 | 11 | 逐列特徵欄數 | 227 欄（`research_20261118_critique.md` §1；`research_20261117_diverse.md` §1） | 段落模型的基本特徵 221 欄＋TE 14 欄（`cache/runs_min2_f5_s42.npz` 的 `Xb_tr`、`feat_names`） | 可能是逐列與段落矩陣口徑不同；未找到說明 |
 | 12 | 第六輪報告兩處敘述 | 原文 | 2026-11-22 就地更正（`research_20261120_critique6.md` 開頭） | — |
 | 13 | 原電腦完整重現時間 | 約 45 分鐘（README L154，`run_all.ps1`） | 40 分鐘（`docs/MIGRATION.md` 第 8 步，`run_final.ps1`） | 不同腳本 |
+| 14 | 第一次提交 | 0.85875（MEM「2026-11-16: first submission scored Public LB 0.85875」；README L131–132） | 11-09～11-10 已有 5 次提交，4 次有分數，最佳 0.88287（`V1:docs/daily/2026-11-12_public_verification.json`，見 §1.0） | 前者是目前 repo 的第一次；report.md 已改寫為「第一版／改寫後第一次」 |
+| 15 | 缺測多寡 | 補成完整小時格點後缺 109,833 小時，占 2.67%（`V1:results/eda_report.md` §4，train） | 只有 0.074% 的列前面空檔超過 1 小時（`docs/research_20261118_deepdive.md` §3.4，train） | 口徑不同（缺的小時數 vs 前面有空檔的列數），兩者可同時成立：缺測集中在少數長空檔 |
 
 ---
 
 ## 5. 未找到紀錄
 
-- `AGENTS.md`：專案根目錄與上層兩層都沒有。
+- `AGENTS.md`：本專案根目錄與上層兩層都沒有。第一版專案有一份（`V1:AGENTS.md`），內容是第一版的實驗、佇列與 Kaggle 提交規則，本次整理沒有適用的條文。
 - 老師的報告範例檔：專案內沒有；report.md 依任務說明的章節撰寫。
 - Private LB 分數（截止 2026-12-11 23:59 台灣時間，尚未公布）。
 - Kaggle 上實際勾選的 2 個最終提交（文件只有建議：A = `sub_rep_th34_bc_mag`、B = `sub_r900c_bc_mag`）。
 - 每次提交的 Kaggle 時間、總提交次數。
 - `sub_rules.csv`、`probe_dead98.csv`、`probe_dead95.csv`、`sub_gbmnn50.csv`、`probe_zero1.csv`、`probe_nz0.csv`、`probe_wcw0.csv`、`probe_zm1/3.csv`、`probe_complement_regmag.csv` 的 Public 分數（後者文件明寫「從未送出」）。
 - `sub_row`、`sub_th025`、`sub_th065` 的 OOF。
-- 原始讀數 `meter_reading` 的缺值列數。
+- 原始讀數 `meter_reading` 的缺值列數：train 已找到，是 0（`V1:results/eda_report.md` §3「NaN: 0　負值: 0」）；test 未找到紀錄。
 - 原筆電的完整硬體規格：只有「8 核筆電」（`docs/MIGRATION.md` 第 8 步）、「16 執行緒 CPU」（README L154）、「RTX 5050」（MEM，裝 torch 時）、「記憶體約 16 GB 時…」（`docs/MIGRATION.md` §5.6，語意是假設）。
-- 部分特徵群的設計理由：見 §5.1。只有「預期讀數」與「時間間隔」找得到依據，其餘 5 處由程式碼推回。
+- 特徵群的設計理由：見 §5.1。第一版紀錄補上了大部分；仍沒有單獨理由的是用途 `use_id` 與建築資訊三欄（只有分組層級的理由）。
+- 從第一版轉到目前 repo 的原因，以及目前 `features.py` 是否刻意從第一版改寫。
 
-### 5.1 特徵群設計理由：補齊方式與依據（2026-12-10 補）
+### 5.1 特徵群設計理由：補齊方式與依據（2026-12-10 補，第二版）
 
-`features.py` 檔頭（L1–19）只列出特徵分組（逐序列、跨表、跨建築、天氣＋建築屬性＋日曆），沒有寫各組的理由；git 紀錄中 `src/features.py` 只有 `3b56f66`、`12607e3` 兩次提交，訊息也沒寫理由。下表把「紀錄明寫」和「推斷」分開，report.md 表 3 中推斷的部分標「【推斷，請確認】」。
+目前 repo 的 `features.py` 檔頭（L1–19）只列分組，沒有理由；git 中 `src/features.py` 只有 `3b56f66`、`12607e3` 兩次提交，訊息也沒寫理由。理由改從第一版專案找（唯讀）：
+- `V1:PLAN.md` §5「特徵路線圖」（L110–133）：每層一欄「物理／資料上的理由」。
+- `V1:docs/eda_summary.md` §5（L81–98）：依 EDA 數字排的特徵優先順序與理由。
+- `V1:experiments.csv`：每個實驗的 `reason` 欄與比較結果。
+- `V1:docs/daily/2026-11-10.md`：實驗結果與特徵想法。
 
-| 特徵群 | 程式位置 | 紀錄明寫的依據 | 推斷部分（紀錄沒寫） | 事後證據（不是設計理由） |
-|---|---|---|---|---|
-| 用途 `use_id` | `src/features.py` L378–385 `building_table` | 無 | 讓模型依建築類型區分正常的使用型態 | 「建築／站屬性」增益 0.6%（`docs/research_20261118_deepdive.md` §3.1，固定 900 輪、5 折，`src/feature_audit.py`；分折 seed 文件未寫）；§3.4「模型沒有靠記住哪棟建築」 |
-| 時間間隔 `gap_p`／`gap_n` | `src/features.py` L93–94 | 間接：後續腳本的註解寫了同一個考量。`src/episode_features.py` L60「A repeated-value run may span missing hours」；`src/context_features.py` L4「coverage features explicitly expose missing timestamps」。規則 A 的定義「缺漏的小時不會中斷零值段」（`docs/research_20261116.md` L224） | `features.py` 本身沒有註解，用途是依上述註解與欄位定義推回 | 缺測極少：train 只有 0.074% 的列前面空檔超過 1 小時（deepdive §3.4，全 train 統計）。MEM L76 只記「Gap features already exist」 |
-| 日曆（hour、dow、month、doy、is_we） | `src/features.py` L43–46 | 季節決定 0 值是否異常（README L169–171）；小時與星期是輪廓的分組鍵（L234–235），也是預期讀數模型的輸入（L317 `EXP_X`） | 「月、年內日是為了季節」這一點是推斷；README 的季節觀察沒有直接連到這些欄位 | 「日曆與位置」增益 0.1%，「模型幾乎不用，沒有靠日期記憶的跡象」（deepdive §3.1、§3.4） |
-| 日／週輪廓（`prof_h`、`prof_wh`、`dev_prof_*`、`m_*`） | `src/features.py` L232–246 | README L181 只把「日/週輪廓偏差」和尖峰、水準驟降列在同一項，沒寫理由 | 日週期下同一讀數在不同時段意義不同；月層級描述整月停機 | 未找到單獨的增益數字（deepdive §3.1 把它歸入「逐列水準與滾動統計」8.9%，無法拆開） |
-| 同建築其他表（`b_o*`、`e_*`、`b_has_e`） | `src/features.py` L248–262 | 電力表 0 值 100% 異常（README L169）；反面結果「同建築跨表零值段平滑」不成立，標籤只有 61% 一致（`docs/research_20261116.md` L148） | 同棟多表同時為 0 或卡住，較可能是整棟的問題；電力表單獨列出是因為它的 0 值一律異常 | 「跨表種」增益 0.4%（deepdive §3.1） |
-| 建築資訊（`year_built`、`floor_count`、`log_sqft`） | `src/features.py` L378–385 | 無 | 競賽附的屬性直接放入，作為建築背景 | 增益 0.6%（與站屬性合計，deepdive §3.1）；單位面積強度檢查沒找到新區塊（`docs/research_20261118_hypotheses.md` L21，一次性資料分析，未存腳本） |
-| 預期讀數（`exp_*`、`res_exp*`） | `src/features.py` L317–355 `add_expected` | docstring：每條序列只用「active」列（非低值、`run_len` < 6）擬合天氣＋小時＋星期 → log 讀數；「No calendar date is used, so the model cannot simply interpolate across an outage」。加入時機：第一次提交 Public 0.85875 對 OOF 0.916，錯誤集中在長零值／低值段，之後加入 R3（MEM L21–24） | 無（「停機時殘差變大」是 docstring 的直接含意） | 「天氣與期望讀數」增益 3.9%（deepdive §3.1）；改用對齊後的天氣，R² 最多提升約 0.05，F1 沒有增益（`docs/research_20261118_critique.md` L151） |
+**對應關係的限制**：目前的 `features.py` 是 polars 改寫版，分組名稱與內容和第一版的 L3／L4／L5／L7 對應，但沒有文件說明它承襲第一版；第一版的消融數字是在第一版程式、第一版 5 折上量的，不是目前流程的效果。
+
+| 目前特徵群 | 目前程式位置 | 第一版對應 | 第一版紀錄的理由 | 第一版的實驗證據 | 目前 repo 的事後證據 |
+|---|---|---|---|---|---|
+| 用途 `use_id` | `src/features.py` L378–385 | L7 中繼資料＋天氣 | 只有分組理由：「冰水在冬天、熱水在夏天是 0 屬於正常」（`V1:PLAN.md` L123）。用途本身沒有單獨理由。另：只出現在 test 的 3 類（占 test 列 2.32%）併入 Other，因為「GBDT 對沒看過的類別要分到哪一邊沒有依據」（`V1:src/features.py` L44–46；`V1:docs/eda_summary.md` L78） | 未單獨消融 | 建築／站屬性增益 0.6%（`docs/research_20261118_deepdive.md` §3.1，固定 900 輪、5 折，`src/feature_audit.py`；分折 seed 未寫） |
+| 時間間隔 `gap_p`／`gap_n` | L93–94 | L8a 跨缺小時的連續段 | 原本的段長「遇到缺小時就把同值連續段切斷」；train 補格點後缺 109,833 小時（2.67%）（`V1:docs/daily/2026-11-10.md` L222；`V1:results/eda_report.md` §4） | 規則 F1 0.6919 → 0.6957（`V1:docs/eda_summary.md` L39）；`run_len_gap` 占 v2_all 60.5% gain；拿掉 L8a 留出單一門檻 F1 0.9035 → 0.8689、0/5 折（`V1:experiments.csv` `abl_noL8a`，單次） | 目前流程不補格點，段本來就跨缺測（規則 A「缺漏的小時不會中斷零值段」，`docs/research_20261116.md` L224）；`gap_*` 標出缺測位置。後續腳本註解也寫同一考量（`src/episode_features.py` L60、`src/context_features.py` L4）。`gap_*` 本身的用途是依此推回，沒有直接紀錄 |
+| 日曆（hour、dow、month、doy、is_we） | L43–46 | L7 的時間欄 | 「預設只用 hour、weekday 這類會重複的規律」；doy、month「可能讓模型記住 train 的建築在某幾天出事」，要單獨消融；出發點是「第九、十週講義：特徵給得太仔細也是過擬合」（`V1:PLAN.md` L130–133） | `nd_lgb_s1/2/3`：拿掉 doy、month，理由「檢查模型是不是在背各 site 的季節日期」；3 種子平均留出單一門檻 F1 0.8944 vs 0.9125（−0.0181），0/5 折 → DROP，保留日期特徵（`V1:experiments.csv`） | 日曆與位置增益 0.1%，「沒有靠日期記憶的跡象」（deepdive §3.1、§3.4） |
+| 日／週輪廓（`prof_*`、`dev_prof_*`、`m_*`） | L232–246 | L4 週期殘差；`m_zero` 對應 L8c 的「當月 0 值比例」 | 「對應 S-H-ESD 的季節性離群概念；也就是老師 Global AI Challenge 冠軍解法裡的 Time-of-Week 輪廓模型」（`V1:PLAN.md` L120）；「主要針對『其他』4.27%、<24h 短異常 8.4% 和段落邊界……不期待大幅進步」（`V1:docs/eda_summary.md` L90） | L4＋L5＋L6 一起加：單獨 +0.0026（4/5，「勉強 KEEP」，可信度低），疊在 L8 上 +0.0067（`V1:docs/daily/2026-11-10.md` 第一輪）。L8c（含當月 0 值比例）單 seed 消融「可能是負貢獻」，之後拿掉（`V1:experiments.csv` `nl8c_*`） | 未找到單獨增益（deepdive 歸入「逐列水準與滾動統計」8.9%）。目前的 `m_*` 是否刻意重新加入：未找到紀錄 |
+| 同建築其他表（`b_o*`、`e_*`、`b_has_e`） | L248–262 | L5 跨電表 | 「整棟停電 vs 單一電表故障」（`V1:PLAN.md` L121）；「電力也同時為 0 或卡住，代表整棟資料中斷（異常）；只有蒸汽為 0、電力正常，比較可能是季節停機」（`V1:docs/eda_summary.md` L88）；「電、冰水正常而熱水為 0，更像季節性停用；全部電表同時為 0 才像是整棟斷線」（`V1:docs/daily/2026-11-10.md` L163） | 同上（L4–L6 合併評估） | 跨表種增益 0.4%（deepdive §3.1）；硬平滑不成立，標籤只有 61% 一致（`docs/research_20261116.md` L148） |
+| 建築資訊（`year_built`、`floor_count`、`log_sqft`） | L378–385 | L7 | 只有分組理由（同用途）。日誌另有「（推測，未驗證）b1012 與 b1022 被判相反，可能和建築層級的特徵（面積、樓層、用途）……有關」（`V1:docs/daily/2026-11-10.md` L157），是事後推測，不是設計理由 | 未單獨消融 | 增益 0.6%（與站屬性合計）；單位面積強度檢查沒找到新區塊（`docs/research_20261118_hypotheses.md` L21） |
+| 預期讀數（`exp_*`、`res_exp*`） | L317–355 `add_expected` | 無（目前 repo 新增） | docstring：只用 active 列擬合天氣＋小時＋星期 → log 讀數；「No calendar date is used, so the model cannot simply interpolate across an outage」。加入時機：改寫後第一次提交 Public 0.85875 對 OOF 0.916、錯誤在長零值／低值段之後（MEM L21–24） | — | 天氣與期望讀數增益 3.9%；對齊天氣後 R² 最多 +0.05、F1 無增益（`docs/research_20261118_critique.md` L151） |
+
+兩版的差異（不是矛盾，但報告引用時要注意）：
+- 第一版把 test 專有的 3 種用途併入 Other；目前 `building_table` 直接對全部類別編號（`src/features.py` L379–381），沒有併入。是否刻意：未找到紀錄。
+- 第一版補成完整小時格點；目前不補格點。
 
 注意：deepdive §3.1 的增益佔比是描述「模型怎麼用特徵」，文件本身也說 gain 不能單獨當作泛化能力證據（`docs/research_20261117_context.md` L70）。
 
@@ -212,15 +241,16 @@ Public 進程（主線）：0.85875 → 0.86280 → 0.86378 → 0.90600 → 0.92
 
 ## 6. 待確認清單
 
-1. `AGENTS.md` 是否在別的位置，或這次不需要。
-2. Kaggle 最終勾選的 2 個提交是否已設定（截止 2026-12-11 23:59）。
+1. 你說的 `AGENTS.md` 是否指第一版專案那份（`C:\Users\user\meter-anomaly\AGENTS.md`）；本專案沒有。
+2. Kaggle 最終勾選的 2 個提交是否已設定（截止 2026-12-11 23:59）。第一版在 11-13 定過主候選 `nl8c_lgb3_single`、備選 `ens3_single`；如果當時在 Kaggle 上勾過，要換成目前的 A／B。
 3. 報告的硬體規格要寫原筆電（實驗與最終檔在那台產生）還是這台桌機（12-09 完整重現）。report.md 兩者都列，筆電部分有缺。
 4. `probe_dead98`／`probe_dead95`、`sub_rules` 到底有沒有送過。
 5. `sub_base` 等早期提交的確切日期。
 6. 報告是否要寫「用 Public 探測決定閾值」：這是事實，但有對 Public 過擬合的疑慮；報告已註明事先登記的判讀規則與 OOF 的支持證據。
-7. report.md 表 3 標「【推斷，請確認】」的 5 處（用途、日曆、日／週輪廓、同建築其他表、建築資訊）是否符合當初的想法（依據見 §5.1）。
+7. report.md 表 3 的理由多數改引第一版紀錄（§5.1）。要確認：目前 `features.py` 是否確實從第一版改寫而來；用途與建築資訊三欄要不要補單獨理由；第一版沒把 test 專有用途併入 Other 的差異是否刻意。
 8. 老師的範例格式（頁數計算方式、字型、是否要封面／學號）。
 9. 未提交的 `submissions/probe_cls34/`（3 個探測檔，約 3 × 38 MB）要不要納入 git（目前 `.gitignore` 沒有排除 `submissions/*.csv`）。
+10. 報告要不要寫第一版這一段（§1.0）。report.md 已在摘要、5.1 表、5.3 各加一句；圖 1 的分數進程仍從 0.85875 開始，沒有重畫。
 
 ---
 
@@ -235,3 +265,5 @@ Public 進程（主線）：0.85875 → 0.86280 → 0.86378 → 0.90600 → 0.92
 | `outputs/conv9/` | 最終流程 5 套分折的完整 OOF（`fig3` 的來源） |
 | `submissions/sub_rep_th34_bc_mag.csv`、`submissions/reference/` | 最終檔與比對用參考檔 |
 | `submissions/probe_cls34/` | 未提交的 long_neg 探測 |
+| `C:\Users\user\meter-anomaly\`（第一版，本 repo 外） | `PLAN.md`、`AGENTS.md`、`experiments.csv`、`docs/eda_summary.md`、`docs/daily/`、`results/eda_report.md`、`results/sub_*.csv` |
+| `C:\Users\user\.claude\projects\C--Users-user-meter-anomaly\*.jsonl` | 第一版的 Claude Code 對話紀錄（7 份，11-09～11-15） |
