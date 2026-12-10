@@ -10,13 +10,13 @@
 
 ## 1. 硬體規格
 
-所有實驗與最終提交檔都在原筆電上產生；2026-12-09 搬到目前的桌機後，從原始 CSV 完整重跑，輸出檔與原檔逐位元相同。下表的桌機欄是 2026-12-10 用唯讀指令（`Get-CimInstance Win32_Processor／Win32_ComputerSystem／Win32_PhysicalMemory／Win32_VideoController`）查得。
+所有實驗與最終提交檔都在原筆電上產生；2026-12-09 搬到目前的桌機後，從原始 CSV 完整重跑，輸出檔與原檔逐位元相同。下表的筆電欄取自筆電的 Windows「系統 > 關於」頁面（2026-12-10 提供）；桌機欄是 2026-12-10 用唯讀指令（`Get-CimInstance Win32_Processor／Win32_ComputerSystem／Win32_PhysicalMemory／Win32_VideoController`）查得。
 
 | 項目 | 原筆電（實驗與提交） | 桌機（重現驗證） |
 |---|---|---|
-| CPU | 8 核、16 執行緒；型號【待補】 | AMD Ryzen 7 7700，8 核 16 執行緒，3.8 GHz |
-| RAM | 【待補】 | 32 GB（16 GB × 2，4800 MT/s；系統可用 31.2 GB） |
-| GPU | NVIDIA RTX 5050（只有序列神經網路實驗使用） | AMD Radeon RX 9060 XT（未使用） |
+| CPU | AMD Ryzen 7 260，8 核 16 執行緒，3.8 GHz | AMD Ryzen 7 7700，8 核 16 執行緒，3.8 GHz |
+| RAM | 16 GB（系統可用 15.3 GB） | 32 GB（16 GB × 2，4800 MT/s；系統可用 31.2 GB） |
+| GPU | NVIDIA GeForce RTX 5050 Laptop GPU 8 GB（只有序列神經網路實驗使用）；內顯 AMD Radeon 780M（未使用） | AMD Radeon RX 9060 XT（未使用） |
 
 - 最終流程只用 CPU。執行緒數固定（段落模型 12、逐列模型 16），以確保不同電腦上浮點加總順序一致。
 - 原筆電從原始資料完整重跑約 40 分鐘（逐列模型 9 分鐘、50 個段落模型 23 分鐘），峰值記憶體約 11 GB。

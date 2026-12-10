@@ -195,7 +195,7 @@ Public 進程（主線）：0.85875 → 0.86280 → 0.86378 → 0.90600 → 0.92
 - 每次提交的 Kaggle 時間、總提交次數。
 - `sub_rules.csv`、`probe_dead98.csv`、`probe_dead95.csv`、`sub_gbmnn50.csv`、`probe_zero1.csv`、`probe_nz0.csv`、`probe_wcw0.csv`、`probe_zm1/3.csv`、`probe_complement_regmag.csv` 的 Public 分數（後者文件明寫「從未送出」）。
 - `sub_row`、`sub_th025`、`sub_th065` 的 OOF。
-- 原筆電的完整硬體規格：只有「8 核筆電」（`docs/MIGRATION.md` 第 8 步）、「16 執行緒 CPU」（README L154）、「RTX 5050」（MEM，裝 torch 時）、「記憶體約 16 GB 時…」（`docs/MIGRATION.md` §5.6，語意是假設）。
+- 原筆電的作業系統版號（Windows 11 的版本與組建編號）。CPU、RAM、GPU 已由使用者提供筆電的「系統 > 關於」頁面（2026-12-10）：AMD Ryzen 7 260 3.80 GHz、RAM 16.0 GB（15.3 GB 可用）、NVIDIA GeForce RTX 5050 Laptop GPU 8 GB＋AMD Radeon 780M；與既有紀錄一致：「8 核筆電」（`docs/MIGRATION.md` 第 8 步）、「16 執行緒 CPU」（README L154）、「RTX 5050」（MEM）、「記憶體約 16 GB」（`docs/MIGRATION.md` §5.6）。
 - 用途 `use_id` 與建築資訊（`year_built`、`floor_count`、`log_sqft`）的設計理由：最早紀錄（`3b56f66`）只列入特徵組，沒有寫理由（§5.1）。
 
 ### 5.1 特徵群設計理由：補齊方式與依據（2026-12-10）
@@ -223,7 +223,7 @@ Public 進程（主線）：0.85875 → 0.86280 → 0.86378 → 0.90600 → 0.92
 
 1. 規則檔：本專案以 `docs/MIGRATION.md` §5 代替 `AGENTS.md`。其中 §5.6「一律不上傳任何東西」與任務要求的 `git push` 有出入；目前 repo 沒有 remote，實際上沒有推送。要推送時請確認是推到私人儲存庫（§1 的表格寫明不要推到公開儲存庫）。
 2. Kaggle 最終勾選的 2 個提交是否已設定（截止 2026-12-11 23:59）。同一競賽帳號下還有第一版專案的提交，它在 11-13 定過候選 `nl8c_lgb3_single`／`ens3_single`（附錄 §8）；如果當時勾過，要換成本專案的 A／B。
-3. 報告的硬體規格要寫原筆電（實驗與最終檔在那台產生）還是這台桌機（12-09 完整重現）。report.md 兩者都列，筆電部分有缺。
+3. 報告的硬體規格：report.md 兩台都列（筆電做實驗與最終檔，桌機 12-09 完整重現）；筆電規格已補，只缺筆電的 Windows 版號。
 4. `probe_dead98`／`probe_dead95`、`sub_rules` 到底有沒有送過。
 5. `sub_base` 等早期提交的確切日期。
 6. 報告是否要寫「用 Public 探測決定閾值」：這是事實，但有對 Public 過擬合的疑慮；報告已註明事先登記的判讀規則與 OOF 的支持證據。
