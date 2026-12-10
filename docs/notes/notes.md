@@ -208,12 +208,12 @@ Public 進程（主線）：0.85875 → 0.86280 → 0.86378 → 0.90600 → 0.92
 
 | 特徵群 | 程式位置 | 最早紀錄寫的內容 | 最早紀錄沒寫的部分 | 事後證據（不是設計理由） |
 |---|---|---|---|---|
-| 用途 `use_id` | `src/features.py` L378–385 `building_table` | 檔頭列在第 4 組「building metadata」；`3b56f66:src/train.py` L28 `CATEGORICAL = ["site_id", "meter", "use_id"]`（當類別特徵） | 設計理由。report.md 標【待補】 | 「建築／站屬性」增益 0.6%（`docs/research_20261118_deepdive.md` §3.1，固定 900 輪、5 折，`src/feature_audit.py`；分折 seed 文件未寫）；§3.4「模型沒有靠記住哪棟建築」 |
+| 用途 `use_id` | `src/features.py` L378–385 `building_table` | 檔頭列在第 4 組「building metadata」；`3b56f66:src/train.py` L28 `CATEGORICAL = ["site_id", "meter", "use_id"]`（當類別特徵） | 設計理由。report.md 寫了推斷並標【推斷，請確認】，推斷依據：訓練與測試建築不重疊（`3b56f66:README.md` L3–4），模型無法使用建築編號；最早的資料觀察寫「不同建築標註並不一致」（L46）；`use_id` 是測試建築也有的屬性 | 「建築／站屬性」增益 0.6%（`docs/research_20261118_deepdive.md` §3.1，固定 900 輪、5 折，`src/feature_audit.py`；分折 seed 文件未寫）；§3.4「模型沒有靠記住哪棟建築」 |
 | 時間間隔 `gap_p`／`gap_n` | `src/features.py` L93–94 | 最早紀錄沒有說明。間接依據在後續腳本：`src/episode_features.py` L60「A repeated-value run may span missing hours」；`src/context_features.py` L4「coverage features explicitly expose missing timestamps」；規則 A 的定義「缺漏的小時不會中斷零值段」（`docs/research_20261116.md` L224） | `features.py` 本身沒有註解 | 缺測很少：前面空檔 > 1 小時的列 train 0.074%（deepdive §3.4；本筆記由原始資料重算為 2,967 列 = 0.0741%）、test 0.123%（本筆記計算，§0.2）。MEM L76 只記「Gap features already exist」 |
 | 日曆（hour、dow、month、doy、is_we） | `src/features.py` L42–46 | 檔頭列在第 4 組「calendar」。資料觀察（`3b56f66:README.md` L44–46 = README L169–171）：冰水／蒸汽／熱水表的 0 值是否異常取決於季節與前後情境；（L49 = README L174）同站同時刻多棟一起被標異常，含夏令時間切換的 02:00–03:00。程式：hour、is_we 是輪廓的分組鍵（L234–235），month 是月層級統計的分組鍵（L236–239），hour、dow 是預期讀數模型的輸入（L317 `EXP_X`） | 沒有寫「把日曆欄位直接放進模型」的理由；report.md 只並列上述觀察與程式用途，不連成因果 | 「日曆與位置」增益 0.1%，「模型幾乎不用，沒有靠日期記憶的跡象」（deepdive §3.1、§3.4） |
 | 日／週輪廓（`prof_h`、`prof_wh`、`dev_prof_*`、`m_*`） | `src/features.py` L232–246 | `3b56f66:README.md` L56（= README L181）：「滾動統計、日/週輪廓偏差、尖峰、相對序列中位數與最高 7/30 天水準（水準驟降）」；檔頭第 1 組「hour/week profiles」。程式：輪廓 = 序列 × 小時（× 平日／週末）的 log 讀數中位數，偏差 = 讀數 − 輪廓；月層級平均、0 值比例、卡值比例 | 沒有單獨寫動機 | 未找到單獨的增益數字（deepdive §3.1 把它歸入「逐列水準與滾動統計」8.9%，無法拆開） |
 | 同建築其他表（`b_o*`、`e_*`、`b_has_e`） | `src/features.py` L248–262 | `3b56f66:README.md` L58（= README L183）：「跨表（同建築其他表此刻是否為 0 / 卡住）」；檔頭第 2 組。資料觀察（L44 = README L169）：電力表 0 值 100% 異常。程式另取同棟電力表此刻的 `is_zero`、`lr_norm`、`run_len`、`dev_med25`、`rz169` | 沒有寫「為何單獨取電力表」 | 反面結果：「同建築跨表零值段平滑」不成立，標籤只有 61% 一致（`docs/research_20261116.md` L148；MEM L40）。「跨表種」增益 0.4%（deepdive §3.1） |
-| 建築資訊（`year_built`、`floor_count`、`log_sqft`） | `src/features.py` L378–385 | 檔頭列在第 4 組「building metadata」；面積取 log | 設計理由。report.md 標【待補】 | 增益 0.6%（與站屬性合計，deepdive §3.1）；單位面積強度檢查沒找到新區塊（`docs/research_20261118_hypotheses.md` L21，一次性資料分析，未存腳本） |
+| 建築資訊（`year_built`、`floor_count`、`log_sqft`） | `src/features.py` L378–385 | 檔頭列在第 4 組「building metadata」；面積取 log | 設計理由。report.md 寫了推斷並標【推斷，請確認】，推斷依據：同上；面積取 log 與讀數取 `log1p` 同尺度（程式事實），「讀數量級與建築規模有關」是推斷 | 增益 0.6%（與站屬性合計，deepdive §3.1）；單位面積強度檢查沒找到新區塊（`docs/research_20261118_hypotheses.md` L21，一次性資料分析，未存腳本） |
 | 預期讀數（`exp_*`、`res_exp*`） | `src/features.py` L317–355 `add_expected` | docstring：每條序列只用「active」列（非低值、`run_len` < 6）擬合天氣＋小時＋星期 → log 讀數；「No calendar date is used, so the model cannot simply interpolate across an outage」。加入時機：第一次提交 Public 0.85875 對 OOF 0.916，錯誤集中在長零值／低值段，之後加入 R3（MEM L21–24） | 無（「停機時殘差變大」是 docstring 的直接含意） | 「天氣與期望讀數」增益 3.9%（deepdive §3.1）；改用對齊後的天氣，R² 最多提升約 0.05，F1 沒有增益（`docs/research_20261118_critique.md` L151） |
 
 注意：deepdive §3.1 的增益佔比是描述「模型怎麼用特徵」，文件本身也說 gain 不能單獨當作泛化能力證據（`docs/research_20261117_context.md` L70）。第一版專案（附錄 §8）的特徵理由屬於另一套獨立程式，不用來解釋本專案的特徵。
@@ -227,9 +227,9 @@ Public 進程（主線）：0.85875 → 0.86280 → 0.86378 → 0.90600 → 0.92
 4. `probe_dead98`／`probe_dead95`、`sub_rules` 到底有沒有送過。
 5. `sub_base` 等早期提交的確切日期。
 6. 報告是否要寫「用 Public 探測決定閾值」：這是事實，但有對 Public 過擬合的疑慮；報告已註明事先登記的判讀規則與 OOF 的支持證據。
-7. report.md 表 3 的用途、建築資訊兩列：最早紀錄沒有理由，標【待補】，記得的話請補上；其餘 3 列已改用最早紀錄的原文（§5.1）。
+7. report.md 表 3 的用途、建築資訊兩列：最早紀錄沒有理由，報告裡的理由是推斷，標【推斷，請確認】；其餘 3 列是最早紀錄的原文（§5.1）。
 8. 老師的範例格式（頁數計算方式、字型、是否要封面／學號）。
-9. 未提交的 `submissions/probe_cls34/`（3 個探測檔，各 38,885,365 bytes）要不要納入 git。三個檔是一組：`probe_complement_th34`（基準的補集）、`probe_cls_long_neg_plus`（基準＋long_neg 全判 1）、`probe_cls_long_neg_only`（只有 long_neg 判 1），要 3 個分數一起才能用 `src/probe_classes.py solve` 解出 long_neg 在 Public 的陽性率（`docs/research_20261209_conventions.md` §1）。同一份文件建議不送。目前已有 53 個 `submissions/` 下的 csv 在 git 中，`.gitignore` 沒有排除 `submissions/*.csv`。
+9. （已處理）`submissions/probe_cls34/` 的 3 個探測檔（各 38,885,365 bytes）已依使用者指示 commit 進 git（不是送到 Kaggle）。三個檔是一組：`probe_complement_th34`（基準的補集）、`probe_cls_long_neg_plus`（基準＋long_neg 全判 1）、`probe_cls_long_neg_only`（只有 long_neg 判 1），要 3 個分數一起才能用 `src/probe_classes.py solve` 解出 long_neg 在 Public 的陽性率（`docs/research_20261209_conventions.md` §1）。同一份文件建議不送。目前已有 53 個 `submissions/` 下的 csv 在 git 中，`.gitignore` 沒有排除 `submissions/*.csv`。
 
 ---
 
