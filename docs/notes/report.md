@@ -139,9 +139,3 @@ OOF 為分折 42、最佳閾值；最後一列是 5 套分折在閾值 0.34 的�
 **個人心得。** 除了老師課堂上的教導，Claude 等 AI 工具在這次競賽中也幫了很多忙：協助撰寫與除錯程式、整理每一輪實驗的報告、提出可以檢驗的假說。透過這個過程，我開始逐漸了解機器學習與 AI 的各種應用，也學到課本上不容易體會的事：理解資料和標籤怎麼產生，比調模型更重要；驗證方式要模擬真正的測試情境（依建築分組、目標編碼在折內計算），否則分數會虛高；問題的表示方式（一段一個樣本）決定模型能學到什麼。我也學會懷疑分數，包括 AI 給的結論：AI 曾經把落差歸因於「概念偏移」，後來在批判性檢視中收回，因此後期改成事先寫下採用規則，再用多套分折和有效樣本數檢查。如果再做一次，我會更早檢查標籤的產生方式，並從第一天就用多套分折評估。
 
 **限制：** 量級規則只有一次 Public 探測支持；閾值 0.34 的決定有一部分依賴 Public。
-
-**參考文獻**
-
-1. Ke, G., Meng, Q., Finley, T., Wang, T., Chen, W., Ma, W., Ye, Q., & Liu, T.-Y. (2017). LightGBM: A highly efficient gradient boosting decision tree. *Advances in Neural Information Processing Systems 30*.
-2. Lipton, Z. C., Elkan, C., & Naryanaswamy, B. (2014). Optimal thresholding of classifiers to maximize F1 measure. *ECML PKDD 2014*.
-3. Cawley, G. C., & Talbot, N. L. C. (2010). On over-fitting in model selection and subsequent selection bias in performance evaluation. *Journal of Machine Learning Research, 11*, 2079–2107.

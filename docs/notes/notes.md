@@ -228,7 +228,7 @@ Public 進程（主線）：0.85875 → 0.86280 → 0.86378 → 0.90600 → 0.92
 5. 早期提交的確切日期：Kaggle 只顯示相對天數，本筆記一律用紀錄日期（檔頭說明），不另外推算。
 6. 報告保留「用 Public 探測決定閾值」的敘述，並寫明事先登記的判讀規則與 OOF 的支持證據，以及這個決定的限制（report.md 第 6 節）。
 7. report.md 表 3 的用途、建築資訊兩列：理由是推斷，2026-12-10 經使用者確認；其餘 3 列是最早紀錄的原文（§5.1）。
-8. 報告第 6 節的心得依使用者提供的要點（AI 工具協助、逐漸了解機器學習應用）延伸，延伸內容取自報告第 4–6 節已有的紀錄；參考文獻依使用者指示只列 3 篇：Ke et al. 2017（LightGBM，專案研究文件沒有引用，報告新增）、Lipton et al. 2014、Cawley & Talbot 2010（後兩篇見 `docs/research_20261118_*.md` 文末）。
+8. 報告第 6 節的心得依使用者提供的要點（AI 工具協助、逐漸了解機器學習應用）延伸，延伸內容取自報告第 4–6 節已有的紀錄；參考文獻原列 3 篇（Ke et al. 2017、Lipton et al. 2014、Cawley & Talbot 2010），2026-12-11 依使用者指示（太基礎）全部移除。
 9. 報告格式：依任務說明的 6 個章節撰寫；評分說明為「有記錄且有交就會拿到完整的基本分」，不另做格式編修。名次尚未公布，報告只寫最終 Public F1。
 10. `submissions/probe_cls34/` 的 3 個探測檔（各 38,885,365 bytes）依使用者指示 commit 進 git，沒有送到 Kaggle。三個檔是一組：`probe_complement_th34`（基準的補集）、`probe_cls_long_neg_plus`（基準＋long_neg 全判 1）、`probe_cls_long_neg_only`（只有 long_neg 判 1），要 3 個分數一起才能用 `src/probe_classes.py solve` 解出 long_neg 在 Public 的陽性率（`docs/research_20261209_conventions.md` §1）。同一份文件建議不送。
 
