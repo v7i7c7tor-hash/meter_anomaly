@@ -231,6 +231,7 @@ Public 進程（主線）：0.85875 → 0.86280 → 0.86378 → 0.90600 → 0.92
 8. 報告第 6 節的心得依使用者提供的要點（AI 工具協助、逐漸了解機器學習應用）延伸，延伸內容取自報告第 4–6 節已有的紀錄；參考文獻原列 3 篇（Ke et al. 2017、Lipton et al. 2014、Cawley & Talbot 2010），2026-12-11 依使用者指示（太基礎）全部移除。
 9. 報告格式：依任務說明的 6 個章節撰寫；評分說明為「有記錄且有交就會拿到完整的基本分」，不另做格式編修。名次尚未公布，報告只寫最終 Public F1。
 10. `submissions/probe_cls34/` 的 3 個探測檔（各 38,885,365 bytes）依使用者指示 commit 進 git，沒有送到 Kaggle。三個檔是一組：`probe_complement_th34`（基準的補集）、`probe_cls_long_neg_plus`（基準＋long_neg 全判 1）、`probe_cls_long_neg_only`（只有 long_neg 判 1），要 3 個分數一起才能用 `src/probe_classes.py solve` 解出 long_neg 在 Public 的陽性率（`docs/research_20261209_conventions.md` §1）。同一份文件建議不送。
+11. 2026-12-11 依使用者要求重新檢查 report.md 與 experiment_log.md，並改寫成較口語的第一人稱，數字沒有更動。改正兩處：(a) report §5.3 原本把「OOF 0.916、Public 0.859」和「落差 0.065」放在同一句，但前者其實差 0.057；0.065 是 `sub_research` 的落差（0.92889 − 0.86378），0.023 是 `sub_reg_mag` 的落差（0.96579 − 0.94303），依據 `docs/report/Solution說明.md` L187。(b) experiment_log 的「電表 0 值」統一為「電力表 0 值」；「第八輪」改為日期 11-22，「第 6、8 輪」改為 11-20、11-22（MEM L213、L237）。report §5.1「A、B 只差閾值」有依據：`research_20261122_params.md` L115（A = 現行檔減 2,556 列、新增 0 列）與 L129。
 
 ---
 
