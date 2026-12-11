@@ -219,18 +219,18 @@ Public 進程（主線）：0.85875 → 0.86280 → 0.86378 → 0.90600 → 0.92
 注意：deepdive §3.1 的增益佔比是描述「模型怎麼用特徵」，文件本身也說 gain 不能單獨當作泛化能力證據（`docs/research_20261117_context.md` L70）。第一版專案（附錄 §8）的特徵理由屬於另一套獨立程式，不用來解釋本專案的特徵。
 ---
 
-## 6. 待確認清單
+## 6. 整理過程的決定（2026-12-10～12-11，已定案）
 
-1. 規則檔：本專案以 `docs/MIGRATION.md` §5 代替 `AGENTS.md`。其中 §5.6「一律不上傳任何東西」與任務要求的 `git push` 有出入；目前 repo 沒有 remote，實際上沒有推送。要推送時請確認是推到私人儲存庫（§1 的表格寫明不要推到公開儲存庫）。
-2. （已處理）Kaggle 最終選擇：使用者 2026-12-11 選了 Public 最高的兩個，`probe_rep_th34.csv`（0.94973，與 `sub_rep_th34_bc_mag.csv` SHA-256 相同，`0638ea81…`）與 `sub_r900c_bc_mag.csv`（0.94744），與建議的 A／B 相同。
-3. （已處理）報告的硬體規格：report.md 兩台都列（筆電做實驗與最終檔，桌機 12-09 完整重現），筆電規格與 Windows 版號已補。
-4. `probe_dead98`／`probe_dead95`、`sub_rules` 到底有沒有送過。使用者貼的 Kaggle 清單（§5）在 23d～25d 之間是連續的，其中沒有這三個檔；它們的紀錄日期（11-17）落在這段期間，所以很可能沒有送出，但清單可能分頁，未完全確認。
-5. `sub_base` 等早期提交的確切日期。
-6. 報告是否要寫「用 Public 探測決定閾值」：這是事實，但有對 Public 過擬合的疑慮；報告已註明事先登記的判讀規則與 OOF 的支持證據。
-7. （已處理）report.md 表 3 的用途、建築資訊兩列：理由是推斷，2026-12-10 經使用者確認，標記已刪；其餘 3 列是最早紀錄的原文（§5.1）。
+1. 規則檔：本專案以 `docs/MIGRATION.md` §5 代替 `AGENTS.md`。repo 沒有 remote，整理過程中沒有推送任何東西，與 §5.6「一律不上傳任何東西」一致。
+2. Kaggle 最終選擇：使用者 2026-12-11 選了 Public 最高的兩個，`probe_rep_th34.csv`（0.94973，與 `sub_rep_th34_bc_mag.csv` SHA-256 相同，`0638ea81…`）與 `sub_r900c_bc_mag.csv`（0.94744），與建議的 A／B 相同。
+3. 硬體規格：report.md 兩台都列（筆電做實驗與最終檔，桌機 12-09 完整重現），筆電規格與 Windows 版號由使用者提供。
+4. `probe_dead98`／`probe_dead95`、`sub_rules`：使用者貼的 Kaggle 清單（§5）在 23d～25d 之間是連續的，其中沒有這三個檔；它們的紀錄日期（11-17）落在這段期間，因此視為沒有送出，§1 的 Public 欄維持「未找到紀錄」。
+5. 早期提交的確切日期：Kaggle 只顯示相對天數，本筆記一律用紀錄日期（檔頭說明），不另外推算。
+6. 報告保留「用 Public 探測決定閾值」的敘述，並寫明事先登記的判讀規則與 OOF 的支持證據，以及這個決定的限制（report.md 第 6 節）。
+7. report.md 表 3 的用途、建築資訊兩列：理由是推斷，2026-12-10 經使用者確認；其餘 3 列是最早紀錄的原文（§5.1）。
 8. 報告第 6 節的心得依使用者提供的要點（AI 工具協助、逐漸了解機器學習應用）延伸，延伸內容取自報告第 4–6 節已有的紀錄；參考文獻依使用者指示只列 3 篇：Ke et al. 2017（LightGBM，專案研究文件沒有引用，報告新增）、Lipton et al. 2014、Cawley & Talbot 2010（後兩篇見 `docs/research_20261118_*.md` 文末）。
-9. 老師的範例格式（頁數計算方式、字型、是否要封面／學號）。
-10. （已處理）`submissions/probe_cls34/` 的 3 個探測檔（各 38,885,365 bytes）已依使用者指示 commit 進 git（不是送到 Kaggle）。三個檔是一組：`probe_complement_th34`（基準的補集）、`probe_cls_long_neg_plus`（基準＋long_neg 全判 1）、`probe_cls_long_neg_only`（只有 long_neg 判 1），要 3 個分數一起才能用 `src/probe_classes.py solve` 解出 long_neg 在 Public 的陽性率（`docs/research_20261209_conventions.md` §1）。同一份文件建議不送。目前已有 53 個 `submissions/` 下的 csv 在 git 中，`.gitignore` 沒有排除 `submissions/*.csv`。
+9. 報告格式：依任務說明的 6 個章節撰寫；評分說明為「有記錄且有交就會拿到完整的基本分」，不另做格式編修。名次尚未公布，報告只寫最終 Public F1。
+10. `submissions/probe_cls34/` 的 3 個探測檔（各 38,885,365 bytes）依使用者指示 commit 進 git，沒有送到 Kaggle。三個檔是一組：`probe_complement_th34`（基準的補集）、`probe_cls_long_neg_plus`（基準＋long_neg 全判 1）、`probe_cls_long_neg_only`（只有 long_neg 判 1），要 3 個分數一起才能用 `src/probe_classes.py solve` 解出 long_neg 在 Public 的陽性率（`docs/research_20261209_conventions.md` §1）。同一份文件建議不送。
 
 ---
 
