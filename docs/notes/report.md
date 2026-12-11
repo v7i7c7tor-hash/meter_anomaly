@@ -1,6 +1,8 @@
 # 建築電表異常偵測（NTU 115-1 ML Kaggle 競賽）報告草稿
 
-【待補：姓名、學號、Kaggle 顯示名稱、最終 Public／Private 名次】
+鍾秉樺　R14b44006
+
+名次：尚未公布（最終 Public 0.94973；Private 於競賽截止後公布）。【待補：Kaggle 顯示名稱（若需要）】
 
 > 草稿說明（交出前刪除）：本稿只用專案內的既有紀錄。每個數字的出處與驗證方式見 `docs/notes/notes.md`；「【待補】」是需要你補寫的地方；「理由未記錄」是紀錄中找不到原因的項目。特徵表的理由取自紀錄；用途與建築資訊兩處最早紀錄沒寫理由，理由由紀錄推回、已經你確認。
 
@@ -25,7 +27,7 @@
 
 | 項目 | 版本 |
 |---|---|
-| 作業系統 | Windows 11 家用版 10.0.26200（桌機）；原筆電為 Windows 11，版號【待補】 |
+| 作業系統 | 原筆電：Windows 11 家用版 25H2（OS 組建 26200.9974）；桌機：Windows 11 家用版 10.0.26200 |
 | Python | 3.12.10（venv） |
 | 模型 | LightGBM 4.7.0；XGBoost 3.4.1、CatBoost 1.2.10（只在實驗中使用） |
 | 資料處理 | Polars 2.1.0、NumPy 2.5.4、pandas 3.1.1、PyArrow 26.0.1 |
@@ -212,6 +214,14 @@ powershell -ExecutionPolicy Bypass -File run_final.ps1
 
 **限制：** 量級規則只有一次 Public 探測支持；閾值 0.34 的決定有一部分依賴 Public；Private 分數尚未公布。
 
-【待補：個人心得（例如時間分配、哪個決定最難、下次會怎麼做），約 1–2 段。】
+**個人心得。**
 
-【待補：如老師要求，加上參考文獻清單。紀錄中引用過的方法來源包括 Lipton et al. 2014（F1 閾值）、Prokhorenkova et al. 2018（CatBoost／目標統計量的 prediction shift）、Friedman & Popescu 2008（RuleFit）、Cawley & Talbot 2010（模型選擇偏差）、Blum & Hardt 2015（The Ladder）、Kish 1965（有效樣本數）、Killick et al. 2012（變點偵測），見 `docs/research_*.md` 各篇末尾。】
+除了老師課堂上的教導，Claude 等 AI 工具在這次競賽中也幫了很多忙：協助撰寫與除錯程式、整理每一輪實驗的報告、提出可以檢驗的假說。透過這個過程，我開始逐漸了解機器學習與 AI 的各種應用，也學到幾件課本上不容易體會的事。第一，**理解資料和標籤是怎麼產生的，比調模型更重要**：前幾輪換模型、調參數只帶來 ±0.003 的變化，而從訓練標籤歸納出零值段規則，Public 一次就提升 0.042。第二，**驗證方式要模擬真正的測試情境**：測試集是沒看過的建築，所以交叉驗證必須依建築分組，目標編碼也要在每一折內重算、排除自己的建築，否則分數會虛高；後來也發現換一套建築分折造成的差異，是換隨機種子的 18 倍，只看一套分折很容易把雜訊當成進步。第三，**問題的表示方式會決定模型能學到什麼**：把「連續相同讀數的一段」當成一個樣本，比逐列建模更符合標籤的結構，也避免模型記住長段。
+
+另一個收穫是學會**懷疑分數，包括 AI 給的結論**。OOF 0.968 其實是 5 套分折中最幸運的一套；反覆用 Public 分數做決定，也會對 Public 過度配適。AI 工具曾經下過太滿的結論（例如把落差歸因於「概念偏移」），後來在批判性檢視中收回。因此後期改成事先寫下採用規則和判讀標準，再用多套分折、有效樣本數和「去掉增益最大的序列後是否仍成立」來檢查。最後，我也體會到**可重現性**要從一開始就做：固定種子與執行緒數、鎖定套件版本，最終流程才能在另一台電腦上從原始資料重跑出逐位元相同的結果。如果再做一次，我會更早檢查標籤的產生方式，並從第一天就用多套分折評估。
+
+**參考文獻**
+
+1. Ke, G., Meng, Q., Finley, T., Wang, T., Chen, W., Ma, W., Ye, Q., & Liu, T.-Y. (2017). LightGBM: A highly efficient gradient boosting decision tree. *Advances in Neural Information Processing Systems 30*.（主模型）
+2. Lipton, Z. C., Elkan, C., & Naryanaswamy, B. (2014). Optimal thresholding of classifiers to maximize F1 measure. *ECML PKDD 2014*. https://arxiv.org/abs/1402.1892 （F1 閾值的選擇與判讀）
+3. Cawley, G. C., & Talbot, N. L. C. (2010). On over-fitting in model selection and subsequent selection bias in performance evaluation. *Journal of Machine Learning Research, 11*, 2079–2107.（OOF 選擇偏差，改用 5 套分折的依據）

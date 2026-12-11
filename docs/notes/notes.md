@@ -195,7 +195,7 @@ Public 進程（主線）：0.85875 → 0.86280 → 0.86378 → 0.90600 → 0.92
 - 每次提交的確切 Kaggle 時間、總提交次數。使用者 2026-12-11 貼上的 Kaggle 提交清單（相對天數）：`probe_rep_th34` 0.94973、`sub_r900c_bc_mag` 0.94744（19d ago）；`sub_r900c_mag` 0.94655（23d）；`probe_mag1_m3` 0.93288、`sub_reg_mag` 0.94303、`probe_rules2_mag` 0.94016、`sub_research_ruleA` 0.90600、`sub_rules2` 0.92863（24d）；`sub_research_extra` 0.85978、`sub_research` 0.86378、`probe_all1` 0.13074、`sub_row` 0.85965（25d）。分數全部與 §1 一致。清單只有這 12 筆，較早的提交（`submission.csv`、`sub_base` 等）不在其中，可能是分頁。
 - `sub_rules.csv`、`probe_dead98.csv`、`probe_dead95.csv`、`sub_gbmnn50.csv`、`probe_zero1.csv`、`probe_nz0.csv`、`probe_wcw0.csv`、`probe_zm1/3.csv`、`probe_complement_regmag.csv` 的 Public 分數（後者文件明寫「從未送出」）。
 - `sub_row`、`sub_th025`、`sub_th065` 的 OOF。
-- 原筆電的作業系統版號（Windows 11 的版本與組建編號）。CPU、RAM、GPU 已由使用者提供筆電的「系統 > 關於」頁面（2026-12-10）：AMD Ryzen 7 260 3.80 GHz、RAM 16.0 GB（15.3 GB 可用）、NVIDIA GeForce RTX 5050 Laptop GPU 8 GB＋AMD Radeon 780M；與既有紀錄一致：「8 核筆電」（`docs/MIGRATION.md` 第 8 步）、「16 執行緒 CPU」（README L154）、「RTX 5050」（MEM）、「記憶體約 16 GB」（`docs/MIGRATION.md` §5.6）。
+- （已補）原筆電規格由使用者提供筆電的「系統 > 關於」頁面（2026-12-10；Windows 規格 2026-12-11）：Windows 11 家用版 25H2、OS 組建 26200.9974、AMD Ryzen 7 260 3.80 GHz、RAM 16.0 GB（15.3 GB 可用）、NVIDIA GeForce RTX 5050 Laptop GPU 8 GB＋AMD Radeon 780M；與既有紀錄一致：「8 核筆電」（`docs/MIGRATION.md` 第 8 步）、「16 執行緒 CPU」（README L154）、「RTX 5050」（MEM）、「記憶體約 16 GB」（`docs/MIGRATION.md` §5.6）。
 - 用途 `use_id` 與建築資訊（`year_built`、`floor_count`、`log_sqft`）的設計理由：最早紀錄（`3b56f66`）只列入特徵組，沒有寫理由（§5.1）。
 
 ### 5.1 特徵群設計理由：補齊方式與依據（2026-12-10）
@@ -223,13 +223,14 @@ Public 進程（主線）：0.85875 → 0.86280 → 0.86378 → 0.90600 → 0.92
 
 1. 規則檔：本專案以 `docs/MIGRATION.md` §5 代替 `AGENTS.md`。其中 §5.6「一律不上傳任何東西」與任務要求的 `git push` 有出入；目前 repo 沒有 remote，實際上沒有推送。要推送時請確認是推到私人儲存庫（§1 的表格寫明不要推到公開儲存庫）。
 2. （已處理）Kaggle 最終選擇：使用者 2026-12-11 選了 Public 最高的兩個，`probe_rep_th34.csv`（0.94973，與 `sub_rep_th34_bc_mag.csv` SHA-256 相同，`0638ea81…`）與 `sub_r900c_bc_mag.csv`（0.94744），與建議的 A／B 相同。
-3. 報告的硬體規格：report.md 兩台都列（筆電做實驗與最終檔，桌機 12-09 完整重現）；筆電規格已補，只缺筆電的 Windows 版號。
-4. `probe_dead98`／`probe_dead95`、`sub_rules` 到底有沒有送過。
+3. （已處理）報告的硬體規格：report.md 兩台都列（筆電做實驗與最終檔，桌機 12-09 完整重現），筆電規格與 Windows 版號已補。
+4. `probe_dead98`／`probe_dead95`、`sub_rules` 到底有沒有送過。使用者貼的 Kaggle 清單（§5）在 23d～25d 之間是連續的，其中沒有這三個檔；它們的紀錄日期（11-17）落在這段期間，所以很可能沒有送出，但清單可能分頁，未完全確認。
 5. `sub_base` 等早期提交的確切日期。
 6. 報告是否要寫「用 Public 探測決定閾值」：這是事實，但有對 Public 過擬合的疑慮；報告已註明事先登記的判讀規則與 OOF 的支持證據。
 7. （已處理）report.md 表 3 的用途、建築資訊兩列：理由是推斷，2026-12-10 經使用者確認，標記已刪；其餘 3 列是最早紀錄的原文（§5.1）。
-8. 老師的範例格式（頁數計算方式、字型、是否要封面／學號）。
-9. （已處理）`submissions/probe_cls34/` 的 3 個探測檔（各 38,885,365 bytes）已依使用者指示 commit 進 git（不是送到 Kaggle）。三個檔是一組：`probe_complement_th34`（基準的補集）、`probe_cls_long_neg_plus`（基準＋long_neg 全判 1）、`probe_cls_long_neg_only`（只有 long_neg 判 1），要 3 個分數一起才能用 `src/probe_classes.py solve` 解出 long_neg 在 Public 的陽性率（`docs/research_20261209_conventions.md` §1）。同一份文件建議不送。目前已有 53 個 `submissions/` 下的 csv 在 git 中，`.gitignore` 沒有排除 `submissions/*.csv`。
+8. 報告第 6 節的心得依使用者提供的要點（AI 工具協助、逐漸了解機器學習應用）延伸，延伸內容取自報告第 4–6 節已有的紀錄；參考文獻依使用者指示只列 3 篇：Ke et al. 2017（LightGBM，專案研究文件沒有引用，報告新增）、Lipton et al. 2014、Cawley & Talbot 2010（後兩篇見 `docs/research_20261118_*.md` 文末）。
+9. 老師的範例格式（頁數計算方式、字型、是否要封面／學號）。
+10. （已處理）`submissions/probe_cls34/` 的 3 個探測檔（各 38,885,365 bytes）已依使用者指示 commit 進 git（不是送到 Kaggle）。三個檔是一組：`probe_complement_th34`（基準的補集）、`probe_cls_long_neg_plus`（基準＋long_neg 全判 1）、`probe_cls_long_neg_only`（只有 long_neg 判 1），要 3 個分數一起才能用 `src/probe_classes.py solve` 解出 long_neg 在 Public 的陽性率（`docs/research_20261209_conventions.md` §1）。同一份文件建議不送。目前已有 53 個 `submissions/` 下的 csv 在 git 中，`.gitignore` 沒有排除 `submissions/*.csv`。
 
 ---
 
