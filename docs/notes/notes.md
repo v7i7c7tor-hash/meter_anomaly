@@ -183,6 +183,7 @@ Public 進程（主線）：0.85875 → 0.86280 → 0.86378 → 0.90600 → 0.92
 | 12 | 第六輪報告兩處敘述 | 原文 | 2026-11-22 就地更正（`research_20261120_critique6.md` 開頭） | — |
 | 13 | 原電腦完整重現時間 | 約 45 分鐘（README L154，`run_all.ps1`） | 40 分鐘（`docs/MIGRATION.md` 第 8 步，`run_final.ps1`） | 不同腳本 |
 | 14 | 第一次提交 | 0.85875（MEM「2026-11-16: first submission scored Public LB 0.85875」；README L131–132） | 同一競賽在 11-09～11-10 已有第一版專案的提交，最佳 0.88287（附錄 §8） | 第一版是獨立專案；本筆記與報告的「第一次提交」指本專案的 0.85875 |
+| 15 | `probe_rep_th34` 的提交日期 | 2026-11-26（MEM L251「2026-11-26: Public probe_rep_th34 = 0.94973」；`run_final.ps1` L5「Public 0.94973 (2026-11-26)」） | Kaggle 提交清單顯示「19d ago」，使用者 2026-12-11 貼上，約為 11-22（與 `sub_r900c_bc_mag` 同為 19d） | Kaggle 只顯示相對天數；未找到確切時間，不判定哪一個對 |
 
 ---
 
@@ -191,8 +192,7 @@ Public 進程（主線）：0.85875 → 0.86280 → 0.86378 → 0.90600 → 0.92
 - `AGENTS.md`：本專案沒有這個檔名。使用者說明任務提示是參考舊電腦的檔案結構寫的；本專案對應的規則檔是 `docs/MIGRATION.md` §5（見檔頭）。
 - 老師的報告範例檔：專案內沒有；report.md 依任務說明的章節撰寫。
 - Private LB 分數（截止 2026-12-11 23:59 台灣時間，尚未公布）。
-- Kaggle 上實際勾選的 2 個最終提交（文件只有建議：A = `sub_rep_th34_bc_mag`、B = `sub_r900c_bc_mag`）。
-- 每次提交的 Kaggle 時間、總提交次數。
+- 每次提交的確切 Kaggle 時間、總提交次數。使用者 2026-12-11 貼上的 Kaggle 提交清單（相對天數）：`probe_rep_th34` 0.94973、`sub_r900c_bc_mag` 0.94744（19d ago）；`sub_r900c_mag` 0.94655（23d）；`probe_mag1_m3` 0.93288、`sub_reg_mag` 0.94303、`probe_rules2_mag` 0.94016、`sub_research_ruleA` 0.90600、`sub_rules2` 0.92863（24d）；`sub_research_extra` 0.85978、`sub_research` 0.86378、`probe_all1` 0.13074、`sub_row` 0.85965（25d）。分數全部與 §1 一致。清單只有這 12 筆，較早的提交（`submission.csv`、`sub_base` 等）不在其中，可能是分頁。
 - `sub_rules.csv`、`probe_dead98.csv`、`probe_dead95.csv`、`sub_gbmnn50.csv`、`probe_zero1.csv`、`probe_nz0.csv`、`probe_wcw0.csv`、`probe_zm1/3.csv`、`probe_complement_regmag.csv` 的 Public 分數（後者文件明寫「從未送出」）。
 - `sub_row`、`sub_th025`、`sub_th065` 的 OOF。
 - 原筆電的作業系統版號（Windows 11 的版本與組建編號）。CPU、RAM、GPU 已由使用者提供筆電的「系統 > 關於」頁面（2026-12-10）：AMD Ryzen 7 260 3.80 GHz、RAM 16.0 GB（15.3 GB 可用）、NVIDIA GeForce RTX 5050 Laptop GPU 8 GB＋AMD Radeon 780M；與既有紀錄一致：「8 核筆電」（`docs/MIGRATION.md` 第 8 步）、「16 執行緒 CPU」（README L154）、「RTX 5050」（MEM）、「記憶體約 16 GB」（`docs/MIGRATION.md` §5.6）。
@@ -222,7 +222,7 @@ Public 進程（主線）：0.85875 → 0.86280 → 0.86378 → 0.90600 → 0.92
 ## 6. 待確認清單
 
 1. 規則檔：本專案以 `docs/MIGRATION.md` §5 代替 `AGENTS.md`。其中 §5.6「一律不上傳任何東西」與任務要求的 `git push` 有出入；目前 repo 沒有 remote，實際上沒有推送。要推送時請確認是推到私人儲存庫（§1 的表格寫明不要推到公開儲存庫）。
-2. Kaggle 最終勾選的 2 個提交是否已設定（截止 2026-12-11 23:59）。同一競賽帳號下還有第一版專案的提交，它在 11-13 定過候選 `nl8c_lgb3_single`／`ens3_single`（附錄 §8）；如果當時勾過，要換成本專案的 A／B。
+2. （已處理）Kaggle 最終選擇：使用者 2026-12-11 選了 Public 最高的兩個，`probe_rep_th34.csv`（0.94973，與 `sub_rep_th34_bc_mag.csv` SHA-256 相同，`0638ea81…`）與 `sub_r900c_bc_mag.csv`（0.94744），與建議的 A／B 相同。
 3. 報告的硬體規格：report.md 兩台都列（筆電做實驗與最終檔，桌機 12-09 完整重現）；筆電規格已補，只缺筆電的 Windows 版號。
 4. `probe_dead98`／`probe_dead95`、`sub_rules` 到底有沒有送過。
 5. `sub_base` 等早期提交的確切日期。

@@ -34,6 +34,25 @@
 
 完整鎖定版本見 `requirements-lock.txt`；兩台電腦用同一份清單安裝。
 
+### 2.1 程式碼與重現
+
+專案資料夾可以從競賽的原始 CSV 重建最終提交檔，不需要網路，也不使用外部資料。在專案根目錄的 Windows PowerShell 執行：
+
+```powershell
+# 1. 建立 Python 3.12 venv 並安裝鎖定版本（只需一次）
+powershell -ExecutionPolicy Bypass -File setup_desktop.ps1
+# 2. 把 Competition Data 的 5 個 CSV 放進 data\，然後一鍵重建
+powershell -ExecutionPolicy Bypass -File run_final.ps1
+```
+
+- 輸出 `submissions\sub_rep_th34_bc_mag.csv`，與 Kaggle 上的 `probe_rep_th34.csv`（Public 0.94973）內容相同，SHA-256 `0638ea81…`。
+- 原筆電約 40 分鐘，峰值記憶體約 11 GB。已在兩台電腦從空資料夾重跑，輸出檔逐位元相同。
+- 主要程式：`src/features.py`（無標籤特徵）、`src/param_audit.py`（段落特徵、5 套分折的目標編碼、50 個段落模型）、`src/export_rep.py`（平均預測 → 規則 A／B／C、量級規則、閾值 0.34 → 提交檔）。各規則在 `src/subrun_rules.py`、`src/event_rule.py`、`src/rule_features.py`、`src/magnitude_rule.py`；單元測試是 `src/test_rules.py`、`src/test_subrun.py`。
+- 繳交的資料夾不含 `data\`（競賽資料不得再散布）、`cache\`、`outputs\`（約 7 GB，執行時會重建）。`submissions\` 只需保留最終兩檔。
+- 其餘 `src/` 腳本與 `docs/research_*.md` 是各輪實驗的程式與紀錄，不在最終流程中。
+
+**Kaggle 最終選擇的 2 個提交：** `probe_rep_th34.csv`（Public 0.94973）與 `sub_r900c_bc_mag.csv`（Public 0.94744），也就是 Public 分數最高的兩個。兩者只差閾值（0.34 對 0.2387）。
+
 ## 3. 資料前處理
 
 ### 3.1 資料與標籤
