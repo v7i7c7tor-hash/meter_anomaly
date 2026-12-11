@@ -1,12 +1,14 @@
 """Build report.pdf from report.md (standard library only + Microsoft Edge headless).
 
-Usage:  python docs/notes/build_pdf.py
-Reads   docs/notes/report.md (figures in docs/notes/fig/)
-Writes  docs/notes/report.pdf  (the intermediate HTML goes to the system temp folder)
+Usage:  python docs/notes/build_pdf.py [name ...]      (default: report experiment_log)
+Reads   docs/notes/<name>.md (figures in docs/notes/fig/)
+Writes  docs/notes/<name>.pdf  (the intermediate HTML goes to the system temp folder)
+Files whose name starts with "experiment" use the small-table layout.
 """
 import html
 import re
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -31,7 +33,7 @@ td.nowrap { white-space: nowrap; }
 code { font-family: Consolas, "Microsoft JhengHei", monospace; font-size: 0.92em; background: #f2f2f2; padding: 0 2px; }
 pre { background: #f2f2f2; padding: 6pt; font-size: 8.5pt; white-space: pre-wrap; break-inside: avoid; }
 pre code { background: none; padding: 0; }
-img { display: block; max-width: 92%; max-height: 105mm; margin: 6pt auto 2pt; }
+img { display: block; max-width: 85%; max-height: 72mm; margin: 6pt auto 2pt; }
 p.caption { text-align: center; font-size: 9pt; color: #333; margin-top: 0; }
 hr { border: none; border-top: 1px solid #bbb; margin: 12pt 0; }
 ul, ol { margin: 3pt 0 6pt; padding-left: 20pt; }
@@ -148,7 +150,7 @@ def convert(md: str) -> str:
         cls = ""
         if re.fullmatch(r"\*圖 \d.*\*", text):
             cls = ' class="caption"'
-        elif len(out) <= 3 and not text.startswith("**"):
+        elif len(out) <= 3 and len(text) < 40 and not text.startswith("**"):
             cls = ' class="meta"'
         out.append(f"<p{cls}>{inline(text)}</p>")
     close_lists()
@@ -157,20 +159,28 @@ def convert(md: str) -> str:
     return "\n".join(out)
 
 
-def main():
-    md = (HERE / "report.md").read_text(encoding="utf-8")
+def build(name: str):
+    md = (HERE / f"{name}.md").read_text(encoding="utf-8")
     body = convert(md)
+    if name.startswith("experiment"):
+        body = f'<div class="appendix">{body}</div>'
     title = re.search(r"^# (.*)$", md, re.M).group(1)
     doc = (f'<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">'
            f'<base href="{HERE.as_uri()}/"><title>{html.escape(title)}</title>'
            f"<style>{CSS}</style></head><body>{body}</body></html>")
-    tmp = Path(tempfile.gettempdir()) / "meter_report_build.html"
+    tmp = Path(tempfile.gettempdir()) / f"meter_{name}_build.html"
     tmp.write_text(doc, encoding="utf-8")
     edge = next(p for p in EDGE if p.exists())
-    pdf = HERE / "report.pdf"
+    pdf = HERE / f"{name}.pdf"
     subprocess.run([str(edge), "--headless", "--disable-gpu", "--no-pdf-header-footer",
                     f"--print-to-pdf={pdf}", tmp.as_uri()], check=True, timeout=120)
-    print(f"wrote {pdf} ({pdf.stat().st_size:,} bytes); html: {tmp}")
+    n = len(re.findall(rb"/Type\s*/Page[^s]", pdf.read_bytes()))
+    print(f"wrote {pdf} ({n} pages); html: {tmp}")
+
+
+def main():
+    for name in sys.argv[1:] or ["report", "experiment_log"]:
+        build(name)
 
 
 if __name__ == "__main__":
