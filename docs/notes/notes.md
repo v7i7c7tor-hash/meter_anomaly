@@ -4,7 +4,7 @@
 新計算只有兩項：用原始資料唯讀計算缺值與缺測（§0.2），以及用既有 OOF 檔重算混淆矩陣與閾值 0.34 的平均 F1（`docs/notes/make_figs.py`），結果與原紀錄逐位相同（見第 0.3 節）。
 
 - 「來源」欄寫檔名與位置（行號或章節）。`README` = 專案根目錄 `README.md`；`MEM` = `docs/claude_memory/meter-anomaly-competition.md`（Claude Code 專案記憶的副本）。
-- `3b56f66:` 開頭的來源指本專案第一次 commit（2026-11-16 12:58 +0800）的檔案版本，用 `git show 3b56f66:<路徑>` 讀取，是本專案最早的紀錄。該版 README 的「方法」一節原文仍保留在目前 README 的 L166–184（`3b56f66:README.md` L41–59）。
+- `0782d32:` 開頭的來源指本專案第一次 commit（2026-11-16 12:58 +0800）的檔案版本，用 `git show 0782d32:<路徑>` 讀取，是本專案最早的紀錄。該版 README 的「方法」一節原文仍保留在目前 README 的 L166–184（`0782d32:README.md` L41–59）。
 - 整理規則：本專案沒有 `AGENTS.md`，對應的是 `docs/MIGRATION.md` §5（給接手者的交接摘要：§5.2 採用規則、§5.5 競賽規則、§5.6 開發約定）。本筆記與報告依 §5.5 檢查過：沒有把資料歸因到任何具名的外部資料集。
 - `V1:` 開頭的來源只出現在附錄 §8，指第一版專案 `C:\Users\user\meter-anomaly`（獨立的另一套程式，不納入報告；2026-12-10 唯讀查閱）。
 - 日期是**紀錄日期**（README 或報告的標題日期），不是 Kaggle 上的提交時間；Kaggle 提交時間未找到紀錄。
@@ -117,7 +117,7 @@ Public 進程（主線）：0.85875 → 0.86280 → 0.86378 → 0.90600 → 0.92
 
 段落模型參數：objective cross_entropy、learning_rate 0.04、num_leaves 31、min_data_in_leaf 80、feature_fraction 0.65、bagging_fraction 0.8（freq 1）、lambda_l2 30、path_smooth 10、max_cat_to_onehot 32、900 輪；樣本權重 = 段長^0.5；標籤 = 段內異常比例（軟標籤）（`src/explore_robust.py` `params_for`、`Data`）。
 
-重現：2026-11-26 在原筆電演練，`run_final.ps1` 輸出 SHA-256 與原檔相同、0 列差異（`docs/MIGRATION.md` §3）；2026-12-09 桌機完整重現逐位元相同（`git log` 3c0449c 的訊息、MEM 索引）。
+重現：2026-11-26 在原筆電演練，`run_final.ps1` 輸出 SHA-256 與原檔相同、0 列差異（`docs/MIGRATION.md` §3）；2026-12-09 桌機完整重現逐位元相同（`git log` 2d63be0 的訊息、MEM 索引）。
 
 ---
 
@@ -196,11 +196,11 @@ Public 進程（主線）：0.85875 → 0.86280 → 0.86378 → 0.90600 → 0.92
 - `sub_rules.csv`、`probe_dead98.csv`、`probe_dead95.csv`、`sub_gbmnn50.csv`、`probe_zero1.csv`、`probe_nz0.csv`、`probe_wcw0.csv`、`probe_zm1/3.csv`、`probe_complement_regmag.csv` 的 Public 分數（後者文件明寫「從未送出」）。
 - `sub_row`、`sub_th025`、`sub_th065` 的 OOF。
 - （已補）原筆電規格由使用者提供筆電的「系統 > 關於」頁面（2026-12-10；Windows 規格 2026-12-11）：Windows 11 家用版 25H2、OS 組建 26200.9974、AMD Ryzen 7 260 3.80 GHz、RAM 16.0 GB（15.3 GB 可用）、NVIDIA GeForce RTX 5050 Laptop GPU 8 GB＋AMD Radeon 780M；與既有紀錄一致：「8 核筆電」（`docs/MIGRATION.md` 第 8 步）、「16 執行緒 CPU」（README L154）、「RTX 5050」（MEM）、「記憶體約 16 GB」（`docs/MIGRATION.md` §5.6）。
-- 用途 `use_id` 與建築資訊（`year_built`、`floor_count`、`log_sqft`）的設計理由：最早紀錄（`3b56f66`）只列入特徵組，沒有寫理由（§5.1）。
+- 用途 `use_id` 與建築資訊（`year_built`、`floor_count`、`log_sqft`）的設計理由：最早紀錄（`0782d32`）只列入特徵組，沒有寫理由（§5.1）。
 
 ### 5.1 特徵群設計理由：補齊方式與依據（2026-12-10）
 
-依使用者指示，5 組特徵（用途、日曆、日／週輪廓、同建築其他表、建築資訊）改以本專案**最早的紀錄**為依據、不加推斷：第一次 commit `3b56f66`（2026-11-16 12:58 +0800）的 `README.md` 與 `src/features.py`、`src/train.py`。`src/features.py` 在 `3b56f66` 之後只有 `12607e3` 一次改動（+42 行，`git diff 3b56f66 HEAD --stat`），上述 5 組的程式碼與檔頭說明兩版相同；下表的程式行號用目前版本。
+依使用者指示，5 組特徵（用途、日曆、日／週輪廓、同建築其他表、建築資訊）改以本專案**最早的紀錄**為依據、不加推斷：第一次 commit `0782d32`（2026-11-16 12:58 +0800）的 `README.md` 與 `src/features.py`、`src/train.py`。`src/features.py` 在 `0782d32` 之後只有 `cae703c` 一次改動（+42 行，`git diff 0782d32 HEAD --stat`），上述 5 組的程式碼與檔頭說明兩版相同；下表的程式行號用目前版本。
 
 另外查過、沒有更早或更詳細理由的範圍：`docs/` 全部研究文件、MEM（最早一段寫於 11-15～11-16，L11–24）、`src/` 其他腳本的註解、這台桌機上的 Claude Code 對話紀錄（只有 12-09 之後）。
 
@@ -208,11 +208,11 @@ Public 進程（主線）：0.85875 → 0.86280 → 0.86378 → 0.90600 → 0.92
 
 | 特徵群 | 程式位置 | 最早紀錄寫的內容 | 最早紀錄沒寫的部分 | 事後證據（不是設計理由） |
 |---|---|---|---|---|
-| 用途 `use_id` | `src/features.py` L378–385 `building_table` | 檔頭列在第 4 組「building metadata」；`3b56f66:src/train.py` L28 `CATEGORICAL = ["site_id", "meter", "use_id"]`（當類別特徵） | 設計理由。report.md 的理由是推斷，2026-12-10 經使用者確認後刪除標記。推斷依據：訓練與測試建築不重疊（`3b56f66:README.md` L3–4），模型無法使用建築編號；最早的資料觀察寫「不同建築標註並不一致」（L46）；`use_id` 是測試建築也有的屬性 | 「建築／站屬性」增益 0.6%（`docs/research_20261118_deepdive.md` §3.1，固定 900 輪、5 折，`src/feature_audit.py`；分折 seed 文件未寫）；§3.4「模型沒有靠記住哪棟建築」 |
+| 用途 `use_id` | `src/features.py` L378–385 `building_table` | 檔頭列在第 4 組「building metadata」；`0782d32:src/train.py` L28 `CATEGORICAL = ["site_id", "meter", "use_id"]`（當類別特徵） | 設計理由。report.md 的理由是推斷，2026-12-10 經使用者確認後刪除標記。推斷依據：訓練與測試建築不重疊（`0782d32:README.md` L3–4），模型無法使用建築編號；最早的資料觀察寫「不同建築標註並不一致」（L46）；`use_id` 是測試建築也有的屬性 | 「建築／站屬性」增益 0.6%（`docs/research_20261118_deepdive.md` §3.1，固定 900 輪、5 折，`src/feature_audit.py`；分折 seed 文件未寫）；§3.4「模型沒有靠記住哪棟建築」 |
 | 時間間隔 `gap_p`／`gap_n` | `src/features.py` L93–94 | 最早紀錄沒有說明。間接依據在後續腳本：`src/episode_features.py` L60「A repeated-value run may span missing hours」；`src/context_features.py` L4「coverage features explicitly expose missing timestamps」；規則 A 的定義「缺漏的小時不會中斷零值段」（`docs/research_20261116.md` L224） | `features.py` 本身沒有註解 | 缺測很少：前面空檔 > 1 小時的列 train 0.074%（deepdive §3.4；本筆記由原始資料重算為 2,967 列 = 0.0741%）、test 0.123%（本筆記計算，§0.2）。MEM L76 只記「Gap features already exist」 |
-| 日曆（hour、dow、month、doy、is_we） | `src/features.py` L42–46 | 檔頭列在第 4 組「calendar」。資料觀察（`3b56f66:README.md` L44–46 = README L169–171）：冰水／蒸汽／熱水表的 0 值是否異常取決於季節與前後情境；（L49 = README L174）同站同時刻多棟一起被標異常，含夏令時間切換的 02:00–03:00。程式：hour、is_we 是輪廓的分組鍵（L234–235），month 是月層級統計的分組鍵（L236–239），hour、dow 是預期讀數模型的輸入（L317 `EXP_X`） | 沒有寫「把日曆欄位直接放進模型」的理由；report.md 只並列上述觀察與程式用途，不連成因果 | 「日曆與位置」增益 0.1%，「模型幾乎不用，沒有靠日期記憶的跡象」（deepdive §3.1、§3.4） |
-| 日／週輪廓（`prof_h`、`prof_wh`、`dev_prof_*`、`m_*`） | `src/features.py` L232–246 | `3b56f66:README.md` L56（= README L181）：「滾動統計、日/週輪廓偏差、尖峰、相對序列中位數與最高 7/30 天水準（水準驟降）」；檔頭第 1 組「hour/week profiles」。程式：輪廓 = 序列 × 小時（× 平日／週末）的 log 讀數中位數，偏差 = 讀數 − 輪廓；月層級平均、0 值比例、卡值比例 | 沒有單獨寫動機 | 未找到單獨的增益數字（deepdive §3.1 把它歸入「逐列水準與滾動統計」8.9%，無法拆開） |
-| 同建築其他表（`b_o*`、`e_*`、`b_has_e`） | `src/features.py` L248–262 | `3b56f66:README.md` L58（= README L183）：「跨表（同建築其他表此刻是否為 0 / 卡住）」；檔頭第 2 組。資料觀察（L44 = README L169）：電力表 0 值 100% 異常。程式另取同棟電力表此刻的 `is_zero`、`lr_norm`、`run_len`、`dev_med25`、`rz169` | 沒有寫「為何單獨取電力表」 | 反面結果：「同建築跨表零值段平滑」不成立，標籤只有 61% 一致（`docs/research_20261116.md` L148；MEM L40）。「跨表種」增益 0.4%（deepdive §3.1） |
+| 日曆（hour、dow、month、doy、is_we） | `src/features.py` L42–46 | 檔頭列在第 4 組「calendar」。資料觀察（`0782d32:README.md` L44–46 = README L169–171）：冰水／蒸汽／熱水表的 0 值是否異常取決於季節與前後情境；（L49 = README L174）同站同時刻多棟一起被標異常，含夏令時間切換的 02:00–03:00。程式：hour、is_we 是輪廓的分組鍵（L234–235），month 是月層級統計的分組鍵（L236–239），hour、dow 是預期讀數模型的輸入（L317 `EXP_X`） | 沒有寫「把日曆欄位直接放進模型」的理由；report.md 只並列上述觀察與程式用途，不連成因果 | 「日曆與位置」增益 0.1%，「模型幾乎不用，沒有靠日期記憶的跡象」（deepdive §3.1、§3.4） |
+| 日／週輪廓（`prof_h`、`prof_wh`、`dev_prof_*`、`m_*`） | `src/features.py` L232–246 | `0782d32:README.md` L56（= README L181）：「滾動統計、日/週輪廓偏差、尖峰、相對序列中位數與最高 7/30 天水準（水準驟降）」；檔頭第 1 組「hour/week profiles」。程式：輪廓 = 序列 × 小時（× 平日／週末）的 log 讀數中位數，偏差 = 讀數 − 輪廓；月層級平均、0 值比例、卡值比例 | 沒有單獨寫動機 | 未找到單獨的增益數字（deepdive §3.1 把它歸入「逐列水準與滾動統計」8.9%，無法拆開） |
+| 同建築其他表（`b_o*`、`e_*`、`b_has_e`） | `src/features.py` L248–262 | `0782d32:README.md` L58（= README L183）：「跨表（同建築其他表此刻是否為 0 / 卡住）」；檔頭第 2 組。資料觀察（L44 = README L169）：電力表 0 值 100% 異常。程式另取同棟電力表此刻的 `is_zero`、`lr_norm`、`run_len`、`dev_med25`、`rz169` | 沒有寫「為何單獨取電力表」 | 反面結果：「同建築跨表零值段平滑」不成立，標籤只有 61% 一致（`docs/research_20261116.md` L148；MEM L40）。「跨表種」增益 0.4%（deepdive §3.1） |
 | 建築資訊（`year_built`、`floor_count`、`log_sqft`） | `src/features.py` L378–385 | 檔頭列在第 4 組「building metadata」；面積取 log | 設計理由。report.md 的理由是推斷，2026-12-10 經使用者確認後刪除標記。推斷依據：同上；面積取 log 與讀數取 `log1p` 同尺度（程式事實），「讀數量級與建築規模有關」是推斷 | 增益 0.6%（與站屬性合計，deepdive §3.1）；單位面積強度檢查沒找到新區塊（`docs/research_20261118_hypotheses.md` L21，一次性資料分析，未存腳本） |
 | 預期讀數（`exp_*`、`res_exp*`） | `src/features.py` L317–355 `add_expected` | docstring：每條序列只用「active」列（非低值、`run_len` < 6）擬合天氣＋小時＋星期 → log 讀數；「No calendar date is used, so the model cannot simply interpolate across an outage」。加入時機：第一次提交 Public 0.85875 對 OOF 0.916，錯誤集中在長零值／低值段，之後加入 R3（MEM L21–24） | 無（「停機時殘差變大」是 docstring 的直接含意） | 「天氣與期望讀數」增益 3.9%（deepdive §3.1）；改用對齊後的天氣，R² 最多提升約 0.05，F1 沒有增益（`docs/research_20261118_critique.md` L151） |
 

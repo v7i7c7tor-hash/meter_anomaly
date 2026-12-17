@@ -2,7 +2,7 @@
 
 整理日期：2026-12-11。本文只根據本專案資料夾的程式碼、設定檔、結果檔、研究文件與 git 歷史撰寫，沒有新實驗。每個數字附來源；找不到的寫「未找到紀錄」。各實驗的完整列表見 [實驗紀錄.md](實驗紀錄.md)。
 
-**最終提交**：`submissions/sub_rep_th34_bc_mag.csv`，Public F1 **0.94973**，SHA-256 `0638ea811e533afceca392d05d56e7de703c928e3054ebc338f4b269ce810425`，收錄於 commit `12607e3ff52fb9201b82dcb8677dbf303aa3a504`，由 `run_final.ps1` 從原始資料一鍵重現（見 `submission_package/`）。
+**最終提交**：`submissions/sub_rep_th34_bc_mag.csv`，Public F1 **0.94973**，SHA-256 `0638ea811e533afceca392d05d56e7de703c928e3054ebc338f4b269ce810425`，收錄於 commit `cae703cbc527f7a0463e75d6b52632044014ad80`，由 `run_final.ps1` 從原始資料一鍵重現（見 `submission_package/`）。
 
 **評分指標**：binary F1，正類 = 異常（`anomaly = 1`）（`README.md` L3）。
 
@@ -10,7 +10,7 @@
 
 ## 1. 硬體規格
 
-所有實驗與最終提交檔都在原筆電上產生；2026-12-09 把專案搬到目前的桌機，從原始 CSV 完整重跑，輸出檔與原檔逐位元相同（`docs/notes/report.md` §1；commit `3c0449c` 訊息「desktop migration verified」）。
+所有實驗與最終提交檔都在原筆電上產生；2026-12-09 把專案搬到目前的桌機，從原始 CSV 完整重跑，輸出檔與原檔逐位元相同（`docs/notes/report.md` §1；commit `2d63be0` 訊息「desktop migration verified」）。
 
 | 項目 | 原筆電（實驗與提交） | 桌機（重現驗證，2026-12-11 以唯讀指令查詢） |
 |---|---|---|
@@ -18,7 +18,7 @@
 | RAM | 16 GB（可用 15.3 GB） | 31.2 GB（16 GB × 2，4800 MT/s） |
 | GPU | NVIDIA GeForce RTX 5050 Laptop GPU 8 GB（只有序列神經網路實驗使用）；內顯 AMD Radeon 780M | AMD Radeon RX 9060 XT；內顯 AMD Radeon Graphics（都沒有使用） |
 
-- 筆電欄的來源是 `docs/notes/report.md` §1（使用者 2026-12-10 提供筆電「系統 > 關於」頁面，commit `f01aa16`）。桌機欄的查詢指令：`Get-CimInstance Win32_Processor／Win32_ComputerSystem／Win32_PhysicalMemory／Win32_VideoController`。
+- 筆電欄的來源是 `docs/notes/report.md` §1（使用者 2026-12-10 提供筆電「系統 > 關於」頁面，commit `c40ce2b`）。桌機欄的查詢指令：`Get-CimInstance Win32_Processor／Win32_ComputerSystem／Win32_PhysicalMemory／Win32_VideoController`。
 - 最終流程只用 CPU。執行緒數寫死在程式裡（段落模型 12：`src/param_audit.py` L28；逐列模型 16：`src/train.py` `model_params`），目的是讓不同電腦上的浮點加總順序一致（`docs/MIGRATION.md` §6）。
 - 原筆電從原始資料完整重跑約 40 分鐘（逐列模型 9 分鐘、50 個段落模型 23 分鐘），峰值記憶體約 11 GB（`docs/MIGRATION.md` 第 8 步；`run_final.ps1` 檔頭）。桌機重跑的耗時：資料夾內未找到紀錄。
 
@@ -158,7 +158,7 @@
 |---|---|
 | 檔案 | `submissions/sub_rep_th34_bc_mag.csv`（與 `submissions/probe_rep_th34.csv`、`submissions/reference/sub_rep_th34_bc_mag.csv` 位元相同） |
 | SHA-256 | `0638ea811e533afceca392d05d56e7de703c928e3054ebc338f4b269ce810425` |
-| commit | `12607e3ff52fb9201b82dcb8677dbf303aa3a504`（2026-11-28）；最終流程的程式在之後的 commit 都沒有改動（`git diff 12607e3 HEAD -- src run_final.ps1` 只多了第九輪新增的 `src/convention_scan.py`） |
+| commit | `cae703cbc527f7a0463e75d6b52632044014ad80`（2026-11-28）；最終流程的程式在之後的 commit 都沒有改動（`git diff cae703c HEAD -- src run_final.ps1` 只多了第九輪新增的 `src/convention_scan.py`） |
 | 列數／陽性 | 3,999,646 列，253,271 列判異常（`submissions/sub_rep_th34_bc_mag.json`） |
 | Public LB | **0.94973**（`README.md` L12） |
 | Private LB | 未公布（未找到紀錄） |
@@ -222,7 +222,7 @@
 | 5 | `src/export_rep.py` docstring 範例用 `--reference submissions/probe_rep_th34.csv` | `run_final.ps1` L52 用 `submissions/reference/sub_rep_th34_bc_mag.csv`（兩檔 SHA-256 相同，不影響結果） |
 | 6 | 逐列特徵欄數：`docs/research_20261118_critique.md` §1 寫 227 欄 | 段落矩陣的基本特徵 221 欄（`outputs/row42/row42_cv.json` 239 = 221＋18 個 TE 欄）；差異原因未找到紀錄 |
 
-README 的「方法」與「重現」兩節是第一次提交時的版本（`3b56f66`），之後沒有更新；最新流程寫在 README 上方的日期段落與 `docs/MIGRATION.md` §5.1。
+README 的「方法」與「重現」兩節是第一次提交時的版本（`0782d32`），之後沒有更新；最新流程寫在 README 上方的日期段落與 `docs/MIGRATION.md` §5.1。
 
 ### 6.4 未找到紀錄的項目
 

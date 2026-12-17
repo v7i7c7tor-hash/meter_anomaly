@@ -6,7 +6,7 @@
 |---|---|
 | 最終檔 | `submissions\sub_rep_th34_bc_mag.csv` |
 | 預期 SHA-256 | `0638ea811e533afceca392d05d56e7de703c928e3054ebc338f4b269ce810425` |
-| 對應 commit | `12607e3ff52fb9201b82dcb8677dbf303aa3a504`（最終流程的程式之後沒有改動） |
+| 對應 commit | `cae703cbc527f7a0463e75d6b52632044014ad80`（最終流程的程式之後沒有改動） |
 | 評分指標 | binary F1，正類 = 異常 |
 
 本資料夾的程式是從原專案**複製**來的，內容與原檔逐位元相同（`run_final.ps1`、`setup_desktop.ps1`、`requirements-lock.txt` 與 `src\` 的 18 個 `.py`）。方法說明見原專案 `docs/report/Solution說明.md`。

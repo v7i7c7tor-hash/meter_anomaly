@@ -6,4 +6,4 @@
 - `docs/research_*.md`：各輪研究報告（2026-11-16 至 2026-12-09）
 - `docs/report/實驗紀錄.md`：實驗總表（E001–E036）
 
-這些實驗腳本（例如 `src/explore_*.py`、`src/compare_*.py`、`src/probe_*.py`）不在最終流程中，所以沒有複製到本 package 的 `src\`；它們都還在原專案的 `src/` 與 git 歷史（commit `12607e3`、`3c0449c`）裡。
+這些實驗腳本（例如 `src/explore_*.py`、`src/compare_*.py`、`src/probe_*.py`）不在最終流程中，所以沒有複製到本 package 的 `src\`；它們都還在原專案的 `src/` 與 git 歷史（commit `cae703c`、`2d63be0`）裡。
