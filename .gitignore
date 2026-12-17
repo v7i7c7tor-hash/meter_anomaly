@@ -4,3 +4,5 @@ outputs/
 __pycache__/
 *.npy
 *.parquet
+docs/claude_memory/
+submission.csv
